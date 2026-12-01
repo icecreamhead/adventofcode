@@ -5,9 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
-
-import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class InputLoader {
 
@@ -16,7 +15,7 @@ public final class InputLoader {
 
   public static List<String> loadLines(String resourceName) {
     try {
-      return Files.readAllLines(Path.of(InputLoader.class.getClassLoader().getResource(resourceName).toURI()));
+      return Files.readAllLines(Path.of(Objects.requireNonNull(InputLoader.class.getClassLoader().getResource(resourceName)).toURI()));
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
@@ -28,7 +27,7 @@ public final class InputLoader {
 
   public static String loadString(String resourceName) {
     try {
-      return Files.readString(Path.of(InputLoader.class.getClassLoader().getResource(resourceName).toURI()));
+      return Files.readString(Path.of(Objects.requireNonNull(InputLoader.class.getClassLoader().getResource(resourceName)).toURI()));
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
@@ -38,9 +37,9 @@ public final class InputLoader {
     return loadGrid(loadLines(resourceName));
   }
 
-  public static int[][] loadIntGrid(String resourceName) {
-    return loadIntGrid(loadLines(resourceName));
-  }
+//  public static int[][] loadIntGrid(String resourceName) {
+//    return loadIntGrid(loadLines(resourceName));
+//  }
 
   public static List<char[][]> loadListOfGrids(String resourceName) {
     String input = loadString(resourceName);
@@ -54,7 +53,7 @@ public final class InputLoader {
 
   private static char[][] loadGrid(List<String> lines) {
     int h = lines.size();
-    int w = lines.get(0).length();
+    int w = lines.getFirst().length();
     char[][] grid = new char[h][w];
     for (int y = 0; y < lines.size(); y++) {
       grid[y] = lines.get(y).toCharArray();
@@ -64,7 +63,7 @@ public final class InputLoader {
 
   private static int[][] loadIntGrid(List<String> lines) {
     int h = lines.size();
-    int w = lines.get(0).split(" ").length;
+    int w = lines.getFirst().split(" ").length;
     int[][] grid = new int[h][w];
     for (int y = 0; y < lines.size(); y++) {
       String[] ints = lines.get(y).split(" ");
