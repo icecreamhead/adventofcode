@@ -1,5 +1,6 @@
 package com.icecreamhead.adventofcode.util;
 
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -19,6 +20,10 @@ public final class InputLoader {
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
+  }
+
+  public static List<String> loadLines(String dir, String file) {
+    return loadLines(dir + File.separator + file);
   }
 
   public static String loadString(String resourceName) {
