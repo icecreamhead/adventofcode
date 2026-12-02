@@ -39,7 +39,7 @@ public class LanParty {
     int before, after;
     do {
       int currentBiggest = distinctNetworks.stream().max(Comparator.comparingInt(Set::size)).map(Set::size).orElse(0);
-      System.out.printf("current=%d %s%n", currentBiggest, distinctNetworks.stream().max(Comparator.comparingInt(Set::size)).orElseThrow().stream().sorted().collect(Collectors.joining(",")));
+      com.icecreamhead.adventofcode.util.Log.logf("current=%d %s%n", currentBiggest, distinctNetworks.stream().max(Comparator.comparingInt(Set::size)).orElseThrow().stream().sorted().collect(Collectors.joining(",")));
       before = currentBiggest;
 
       Set<Set<String>> networksToAdd = new HashSet<>();

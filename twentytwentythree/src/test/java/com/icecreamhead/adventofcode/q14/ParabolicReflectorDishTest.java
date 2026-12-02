@@ -19,7 +19,7 @@ class ParabolicReflectorDishTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(underTest.part1(PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(PUZZLE));
   }
 
   @Test
@@ -29,6 +29,6 @@ class ParabolicReflectorDishTest {
 
   @Test
   void part2_puzzle() {
-    System.out.println(underTest.part2(PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part2(PUZZLE));
   }
 }

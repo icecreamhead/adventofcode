@@ -1,22 +1,22 @@
 package com.icecreamhead.adventofcode.q12;
 
+import static com.icecreamhead.adventofcode.util.Log.*;
+
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.IntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class HotSprings {
 
     long part1(List<String> input) {
-        System.out.println("Inputs");
-        input.forEach(System.out::println);
-        System.out.println();
+        log("Inputs");
+        input.forEach(com.icecreamhead.adventofcode.util.Log::log);
+        log();
         return input.stream()
                 .mapToLong(line -> {
-//                    System.out.println(line);
+//                    com.icecreamhead.adventofcode.util.Log.log(line);
                     String[] parts = line.split(" ");
                     String record = parts[0];
                     int[] groups = Arrays.stream(parts[1].split(",")).mapToInt(Integer::parseInt).toArray();
@@ -24,30 +24,30 @@ public class HotSprings {
                     int allocatedDamageCount = record.replaceAll("[^#]", "").length();
                     int totalDamageCount = Arrays.stream(groups).sum();
                     int damageToAllocate = totalDamageCount - allocatedDamageCount;
-                                        System.out.printf("unknownCount=%d allocatedDamageCount=%d totalDamageCount=%d damageToAllocate=%d%n%n",
+                                        logf("unknownCount=%d allocatedDamageCount=%d totalDamageCount=%d damageToAllocate=%d%n%n",
                             unknownCount, allocatedDamageCount, totalDamageCount, damageToAllocate);
 //                    Set<String> permutations = permutations(unknownCount, damageToAllocate);
-//                    System.out.println(line + " => " + permutations.size() + " permutations to try...");
-//                    System.out.println(permutations);
+//                    com.icecreamhead.adventofcode.util.Log.log(line + " => " + permutations.size() + " permutations to try...");
+//                    com.icecreamhead.adventofcode.util.Log.log(permutations);
                     Set<String> validPerms = permutations(unknownCount, damageToAllocate)
                             .map(perm -> {
                                 String o = record;
-//                                System.out.println("== " + o);
+//                                com.icecreamhead.adventofcode.util.Log.log("== " + o);
                                 for (char c : perm.toCharArray()) {
                                     o = o.replaceFirst("\\?", "%s".formatted(c));
-//                                    System.out.println("=> " + o);
+//                                    com.icecreamhead.adventofcode.util.Log.log("=> " + o);
                                 }
                                 return o;
                             })
-//                            .peek(System.out::println)
+//                            .peek(com.icecreamhead.adventofcode.util.Log::log)
                             .filter(p -> isValid(p, groups))
                             .collect(Collectors.toSet());
 
 
-//                    System.out.println(validPerms);
-//                    System.out.printf("unknownCount=%d allocatedDamageCount=%d totalDamageCount=%d damageToAllocate=%d%n%n",
+//                    com.icecreamhead.adventofcode.util.Log.log(validPerms);
+//                    com.icecreamhead.adventofcode.util.Log.logf("unknownCount=%d allocatedDamageCount=%d totalDamageCount=%d damageToAllocate=%d%n%n",
 //                            unknownCount, allocatedDamageCount, totalDamageCount, damageToAllocate);
-                    System.out.println(line + " => " + validPerms.size() + " valid permutations");
+                    log(line + " => " + validPerms.size() + " valid permutations");
                     return validPerms.size();
                 })
                 .sum();
@@ -67,9 +67,9 @@ public class HotSprings {
         int inGroup = -1;
         int consecutiveDamageCount = 0;
         char prev = '!';
-//        System.out.printf("%s: %s%n", Arrays.toString(groups), arrangement);
+//        com.icecreamhead.adventofcode.util.Log.logf("%s: %s%n", Arrays.toString(groups), arrangement);
         for (char c : arrangement.toCharArray()) {
-//            System.out.printf("%s%n", c);
+//            com.icecreamhead.adventofcode.util.Log.logf("%s%n", c);
             if (arrangement.contains("?")) throw new IllegalStateException("Found ?, incomplete impl!");
 
             if (c == '.') {
@@ -84,7 +84,7 @@ public class HotSprings {
                     inGroup++;
                 }
             }
-//            System.out.printf("prev %s => %s%n", prev, c);
+//            com.icecreamhead.adventofcode.util.Log.logf("prev %s => %s%n", prev, c);
             prev = c;
         }
         // check last group was valid

@@ -29,8 +29,8 @@ public class JoltagePart2 {
 
     long end = System.nanoTime() - start;
 
-    System.out.println(jumps[jumps.length - 1]);
-    System.out.printf("Completed in %f seconds", end / 1000000000.0d);
+    com.icecreamhead.adventofcode.util.Log.log(jumps[jumps.length - 1]);
+    com.icecreamhead.adventofcode.util.Log.logf("Completed in %f seconds", end / 1000000000.0d);
   }
 
 

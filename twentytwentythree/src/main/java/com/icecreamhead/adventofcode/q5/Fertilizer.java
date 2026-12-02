@@ -49,7 +49,7 @@ public class Fertilizer {
   long part1(List<String> lines) {
 
     Almanac almanac = buildAlmanacPart1(lines);
-    System.out.println(almanac);
+    com.icecreamhead.adventofcode.util.Log.log(almanac);
 
     return almanac.closestLocation();
   }
@@ -68,10 +68,10 @@ public class Fertilizer {
       if (firstT.equals("seeds:")) {
         while (tokenizer.hasMoreTokens()) {
           String t1 = tokenizer.nextToken();
-//          System.out.println(t1);
+//          com.icecreamhead.adventofcode.util.Log.log(t1);
           long s1 = Long.parseLong(t1);
           String t2 = tokenizer.nextToken();
-//          System.out.println(t2);
+//          com.icecreamhead.adventofcode.util.Log.log(t2);
           long s2 = Long.parseLong(t2);
           seeds.add(new Seed(s1, s1 + s2));
         }
@@ -106,21 +106,21 @@ public class Fertilizer {
           .flatMap(seed -> Stream.iterate(seed.rangeStart, s -> s < seed.rangeEnd, s -> s + 1).parallel())
           .parallel()
           .mapToLong(seed -> {
-//            System.out.printf("%d, ", seed);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", seed);
             long soil = mappings.get("seed-to-soil").stream().filter(m -> seed >= m.sourceMin && seed < m.sourceMax).findAny().map(m -> seed + m.diff).orElse(seed);
-//            System.out.printf("%d, ", soil);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", soil);
             long fert = mappings.get("soil-to-fertilizer").stream().filter(m -> soil >= m.sourceMin && soil < m.sourceMax).findAny().map(m -> soil + m.diff).orElse(soil);
-//            System.out.printf("%d, ", fert);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", fert);
             long water = mappings.get("fertilizer-to-water").stream().filter(m -> fert >= m.sourceMin && fert < m.sourceMax).findAny().map(m -> fert + m.diff).orElse(fert);
-//            System.out.printf("%d, ", water);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", water);
             long light = mappings.get("water-to-light").stream().filter(m -> water >= m.sourceMin && water < m.sourceMax).findAny().map(m -> water + m.diff).orElse(water);
-//            System.out.printf("%d, ", light);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", light);
             long temp = mappings.get("light-to-temperature").stream().filter(m -> light >= m.sourceMin && light < m.sourceMax).findAny().map(m -> light + m.diff).orElse(light);
-//            System.out.printf("%d, ", temp);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", temp);
             long humidity = mappings.get("temperature-to-humidity").stream().filter(m -> temp >= m.sourceMin && temp < m.sourceMax).findAny().map(m -> temp + m.diff).orElse(temp);
-//            System.out.printf("%d, ", humidity);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d, ", humidity);
             long loc = mappings.get("humidity-to-location").stream().filter(m -> humidity >= m.sourceMin && humidity < m.sourceMax).findAny().map(m -> humidity + m.diff).orElse(humidity);
-//            System.out.printf("%d%n", loc);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d%n", loc);
             return loc;
           })
           .min()

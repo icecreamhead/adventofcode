@@ -22,7 +22,7 @@ public class Seating {
     } while (!deepEquals(before, after));
 
     printGrid(after);
-    System.out.println(countTotalOccupied(after));
+    com.icecreamhead.adventofcode.util.Log.log(countTotalOccupied(after));
   }
 
   public static int countAdjacentOccupied(char[][] seats, int x, int y) {
@@ -85,7 +85,7 @@ public class Seating {
       for (int x = 0; x < seats[0].length; x++) {
         System.out.print(countAdjacentOccupied(seats, x, y));
       }
-      System.out.println();
+      com.icecreamhead.adventofcode.util.Log.log();
     }
   }
 }

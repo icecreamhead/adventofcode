@@ -35,7 +35,7 @@ public class CosmicExpansion {
       }
     }
 
-//    System.out.printf("Empty rows: %s Empty cols: %s%n", emptyRows, emptyCols);
+//    com.icecreamhead.adventofcode.util.Log.logf("Empty rows: %s Empty cols: %s%n", emptyRows, emptyCols);
 
     return calculateDistances(input, emptyRows, emptyCols, multiplier);
   }
@@ -63,7 +63,7 @@ public class CosmicExpansion {
           int maxY = Math.max(galaxy1.y, galaxy2.y);
           long xVoids = emptyCols.stream().filter(x -> x > minX && x < maxX).count();
           long yVoids = emptyRows.stream().filter(y -> y > minY && y < maxY).count();
-//          System.out.printf("minX=%d maxX=%d xVoids=%d minY=%d maxY=%d yVoids=%d multiplier=%d%n", minX, maxX, xVoids, minY, maxY, yVoids, multiplier);
+//          com.icecreamhead.adventofcode.util.Log.logf("minX=%d maxX=%d xVoids=%d minY=%d maxY=%d yVoids=%d multiplier=%d%n", minX, maxX, xVoids, minY, maxY, yVoids, multiplier);
           total += ((maxX - minX - xVoids + (multiplier * xVoids)) + (maxY - minY - yVoids + (multiplier * yVoids)));
         }
       }

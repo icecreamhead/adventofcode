@@ -18,7 +18,7 @@ class FertilizerTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(fertilizer.part1(InputLoader.loadLines("q5/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(fertilizer.part1(InputLoader.loadLines("q5/puzzle.txt")));
   }
 
   @Test
@@ -28,6 +28,6 @@ class FertilizerTest {
   @Disabled
   @Test
   void part2_puzzle() {
-    System.out.println(fertilizer.part2(InputLoader.loadLines("q5/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(fertilizer.part2(InputLoader.loadLines("q5/puzzle.txt")));
   }
 }

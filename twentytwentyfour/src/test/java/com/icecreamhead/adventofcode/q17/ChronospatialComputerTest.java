@@ -27,12 +27,12 @@ class ChronospatialComputerTest {
   void p1_puzzle() {
     ChronospatialComputer underTest = new ChronospatialComputer(30899381, puzzle);
 
-    System.out.println(underTest.run());
+    com.icecreamhead.adventofcode.util.Log.log(underTest.run());
   }
 
   @Test
   void p2_sample() throws InterruptedException {
-    System.out.println(Long.toBinaryString(117440));
+    com.icecreamhead.adventofcode.util.Log.log(Long.toBinaryString(117440));
 
     long i = p2recurse(0, 0, "0,3,5,4,3,0").orElseThrow();
 
@@ -41,7 +41,7 @@ class ChronospatialComputerTest {
 
   @Test
   void p2_experiment()  {
-    //System.out.println(p2recurse(0, 0, puzzle).orElseThrow());
+    //com.icecreamhead.adventofcode.util.Log.log(p2recurse(0, 0, puzzle).orElseThrow());
   }
 
 //  private long p2(String input) throws InterruptedException {
@@ -52,15 +52,15 @@ class ChronospatialComputerTest {
 //      Thread.sleep(1000);
 //      for (int i = 0; i < 8; i++) {
 //        long candidate = (accum << (3 * c)) + i;
-//        System.out.printf("accum: %d, candidate: %d\n", accum, candidate);
+//        com.icecreamhead.adventofcode.util.Log.logf("accum: %d, candidate: %d\n", accum, candidate);
 //        String out = new ChronospatialComputer(candidate, input).run();
 //        String exp = input.substring(input.length() - ((c * 2) + 1));
-//        System.out.printf("%d\t%d\t%d\t%s\t%s\t%s%n", c, i, candidate, Long.toBinaryString(candidate), exp, out);
+//        com.icecreamhead.adventofcode.util.Log.logf("%d\t%d\t%d\t%s\t%s\t%s%n", c, i, candidate, Long.toBinaryString(candidate), exp, out);
 //
 //        if (out.equals(exp) && !(c == 0 && i == 0)) {
 //          c++;
 //          accum = candidate;
-//          System.out.printf("Set accum=%d%n", accum);
+//          com.icecreamhead.adventofcode.util.Log.logf("Set accum=%d%n", accum);
 //          goToNext = true;
 //          break;
 //        }
@@ -75,7 +75,7 @@ class ChronospatialComputerTest {
 
   private OptionalLong p2recurse(long accum, int depth, String input) {
     String out = new ChronospatialComputer(accum, input).run();
-//    System.out.printf("%s depth=%d out=%s accum=%d%n", input, depth, out, accum);
+//    com.icecreamhead.adventofcode.util.Log.logf("%s depth=%d out=%s accum=%d%n", input, depth, out, accum);
 //    try {
 //      Thread.sleep(1000);
 //    } catch (InterruptedException e) {
@@ -90,7 +90,7 @@ class ChronospatialComputerTest {
           long a = (accum << 3) + i;
           String o = new ChronospatialComputer(a, input).run();
           String exp = input.substring(input.length() - ((depth * 2) + 1));
-          System.out.printf("[%24s]\t%64s %12d => %s%n", exp, Long.toBinaryString(a), a, o);
+          com.icecreamhead.adventofcode.util.Log.logf("[%24s]\t%64s %12d => %s%n", exp, Long.toBinaryString(a), a, o);
 
           return o.equals(exp);
         })
@@ -108,7 +108,7 @@ class ChronospatialComputerTest {
 //        System.err.println(i);
 //      }
 //    } while (!underTest.run().equals("2,4,1,1,7,5,4,0,0,3,1,6,5,5,3,0"));
-//    System.out.println(i);
+//    com.icecreamhead.adventofcode.util.Log.log(i);
 
     AtomicLong solution = new AtomicLong();
     LongStream.iterate(1, x -> solution.get() == 0, x -> x + 1)
@@ -119,10 +119,10 @@ class ChronospatialComputerTest {
           }
           if (new ChronospatialComputer(a, puzzle).run().equals(puzzle)) {
             solution.set(a);
-            System.out.println(a);
+            com.icecreamhead.adventofcode.util.Log.log(a);
           }
         });
-    System.out.println(solution.get());
+    com.icecreamhead.adventofcode.util.Log.log(solution.get());
 
   }
 }

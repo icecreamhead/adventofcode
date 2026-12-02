@@ -35,7 +35,7 @@ public class Firewall {
 
   public void printLayers() {
     int max = layers.keySet().stream().mapToInt(x -> x).max().getAsInt();
-    System.out.println("\nLayers: " + Arrays.toString(IntStream.range(0, max + 1).mapToObj(this::getLayer).map(l -> l.scannerPos < 0 ? packetDepth == l.depth ? "(..)" : ".." : packetDepth == l.depth ? "(" + String.valueOf(l.scannerPos) + ")" : String.valueOf(l.scannerPos)).toArray(String[]::new)));
+    com.icecreamhead.adventofcode.util.Log.log("\nLayers: " + Arrays.toString(IntStream.range(0, max + 1).mapToObj(this::getLayer).map(l -> l.scannerPos < 0 ? packetDepth == l.depth ? "(..)" : ".." : packetDepth == l.depth ? "(" + String.valueOf(l.scannerPos) + ")" : String.valueOf(l.scannerPos)).toArray(String[]::new)));
   }
 
   public final int severity() {
@@ -89,7 +89,7 @@ public class Firewall {
 
     public int severity(int packetDepth) {
       if (packetDepth == depth && scannerPos == 0) {
-        System.out.println(depth + "*" + range + "=" + (depth * range));
+        com.icecreamhead.adventofcode.util.Log.log(depth + "*" + range + "=" + (depth * range));
         return depth * range;
       }
       return 0;

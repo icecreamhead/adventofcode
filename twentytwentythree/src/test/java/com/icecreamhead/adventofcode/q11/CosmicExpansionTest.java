@@ -18,7 +18,7 @@ class CosmicExpansionTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(underTest.part1(PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(PUZZLE));
   }
   @Test
   void part2_sample() {
@@ -27,6 +27,6 @@ class CosmicExpansionTest {
   }
   @Test
   void part2_puzzle() {
-    System.out.println(underTest.part2(PUZZLE, 1000000));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part2(PUZZLE, 1000000));
   }
 }

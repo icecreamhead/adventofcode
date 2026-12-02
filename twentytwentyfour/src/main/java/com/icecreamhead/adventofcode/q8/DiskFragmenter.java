@@ -20,7 +20,7 @@ public class DiskFragmenter {
   static long checksum(int[] blocks) {
     long t = 0;
     int max = -1;
-//    System.out.printf("length: %d\n", blocks.length);
+//    com.icecreamhead.adventofcode.util.Log.logf("length: %d\n", blocks.length);
     for (int i = 0; i < blocks.length; i++) {
       if (blocks[i] != -1) {
         max = Math.max(max, blocks[i]);
@@ -49,26 +49,26 @@ public class DiskFragmenter {
   }
 
   static void compactFiles(int[] blocks) {
-//    System.out.printf("%s%n", new String(blocks));
+//    com.icecreamhead.adventofcode.util.Log.logf("%s%n", new String(blocks));
     int r = blocks.length - 1;
     while (r >= 0) {
 
-//      System.out.println(Arrays.toString(blocks));
+//      com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(blocks));
       if (blocks[r] == -1) {
         r--;
       } else {
         int rstart = r;
         int val = blocks[r];
         while (r >= 0 && blocks[r] == val) {
-//          System.out.printf("block[%d] is %d\n", r, blocks[r]);
+//          com.icecreamhead.adventofcode.util.Log.logf("block[%d] is %d\n", r, blocks[r]);
           r--;
         }
         int rlen = rstart - r;
 
-//        System.out.printf("len of %d is %d\n", val, rlen);
+//        com.icecreamhead.adventofcode.util.Log.logf("len of %d is %d\n", val, rlen);
 
         int emptySpace = findEmptySpaceOfSize(blocks, rlen, r);
-//        System.out.println(emptySpace != -1 ? "placing file at index: " + emptySpace : "no space found");
+//        com.icecreamhead.adventofcode.util.Log.log(emptySpace != -1 ? "placing file at index: " + emptySpace : "no space found");
 
         if (emptySpace != -1) {
           for (int i = 0; i < rlen; i++) {
@@ -76,7 +76,7 @@ public class DiskFragmenter {
             blocks[r + 1 + i] = -1;
           }
         }
-//        System.out.printf("%s%n", new String(blocks));
+//        com.icecreamhead.adventofcode.util.Log.logf("%s%n", new String(blocks));
       }
     }
   }
@@ -88,12 +88,12 @@ public class DiskFragmenter {
       if (blocks[i] == -1) {
         int blockstart = i;
         while (i < max && blocks[i] == -1) {
-//          System.out.printf("block[%d] is %d\n", i, blocks[i]);
+//          com.icecreamhead.adventofcode.util.Log.logf("block[%d] is %d\n", i, blocks[i]);
           i++;
         }
         int foundlen = i - blockstart;
         if (foundlen >= reqlen) {
-//          System.out.printf("foundlen: %d-%d=%d\n", i, blockstart, foundlen);
+//          com.icecreamhead.adventofcode.util.Log.logf("foundlen: %d-%d=%d\n", i, blockstart, foundlen);
           return blockstart;
         }
       }

@@ -18,7 +18,7 @@ class BridgeRepairTest {
 
   @Test
   void pt1_puzzle() {
-    System.out.println(underTest.pt1(InputLoader.loadLines("q7/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt1(InputLoader.loadLines("q7/puzzle.txt")));
   }
 
   @Test
@@ -28,6 +28,6 @@ class BridgeRepairTest {
 
   @Test
   void pt2_puzzle() {
-    System.out.println(underTest.pt2(InputLoader.loadLines("q7/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt2(InputLoader.loadLines("q7/puzzle.txt")));
   }
 }

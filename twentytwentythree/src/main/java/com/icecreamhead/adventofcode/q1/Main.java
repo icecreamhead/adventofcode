@@ -12,10 +12,10 @@ public class Main {
         long total = calibrationLines.stream()
 //                .peek(line -> System.out.print(line + " => "))
                 .mapToInt(line -> firstDigit(line) * 10 + lastDigit(line))
-//                .peek(System.out::println)
+//                .peek(com.icecreamhead.adventofcode.util.Log::log)
                 .sum();
 
-        System.out.println("\n" + total);
+        com.icecreamhead.adventofcode.util.Log.log("\n" + total);
     }
 
     private static int firstDigit(String line) {

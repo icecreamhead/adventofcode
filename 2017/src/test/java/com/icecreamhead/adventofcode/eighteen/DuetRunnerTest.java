@@ -40,7 +40,7 @@ public class DuetRunnerTest extends TestCase {
   }
 
   public void testPart1Solution() throws Exception {
-    System.out.println("Solution 1: " + runner.run(Converter.multilineStringToStringList(PUZZLE_INPUT)));
+    com.icecreamhead.adventofcode.util.Log.log("Solution 1: " + runner.run(Converter.multilineStringToStringList(PUZZLE_INPUT)));
   }
 
   private static final String PUZZLE_INPUT =

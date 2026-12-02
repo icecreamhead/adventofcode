@@ -16,7 +16,7 @@ class CamelCardsTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(camelCardsPart1.totalWinnings(InputLoader.loadLines("q7/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(camelCardsPart1.totalWinnings(InputLoader.loadLines("q7/puzzle.txt")));
   }
 
   @Test
@@ -25,7 +25,7 @@ class CamelCardsTest {
   }
   @Test
   void part2_puzzle() {
-    System.out.println(camelCardsPart2.totalWinnings(InputLoader.loadLines("q7/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(camelCardsPart2.totalWinnings(InputLoader.loadLines("q7/puzzle.txt")));
   }
 
 }

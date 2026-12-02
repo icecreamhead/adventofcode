@@ -17,14 +17,14 @@ public class TubesTest extends TestCase {
   public void testPart1() throws Exception {
     Tubes tubes = new Tubes(TEST_INPUT);
 
-    System.out.println(tubes.traverse());
+    com.icecreamhead.adventofcode.util.Log.log(tubes.traverse());
   }
 
   public void testSolutionPart1() throws Exception {
     Tubes tubes = new Tubes(Input.PUZZLE_INPUT);
 
     List<String> output = tubes.traverse();
-    System.out.println();
+    com.icecreamhead.adventofcode.util.Log.log();
     output.forEach(System.out::print);
   }
 }

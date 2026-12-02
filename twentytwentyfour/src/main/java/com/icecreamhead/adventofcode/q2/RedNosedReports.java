@@ -29,14 +29,14 @@ public class RedNosedReports {
       int diff = abs(l[i + 1] - l[i]);
       boolean up = l[i + 1] > l[i];
       if (diff == 0 || diff > 3 || up != inc) {
-        System.out.printf("Reject: %s%n", Arrays.toString(l));
+        com.icecreamhead.adventofcode.util.Log.logf("Reject: %s%n", Arrays.toString(l));
         if (!damped) {
           for (int j = 0; j < l.length; j++) {
             StringJoiner bob = new StringJoiner(" ");
             for (int k = 0; k < l.length; k++) {
               if (j != k) bob.add(String.valueOf(l[k]));
             }
-            System.out.printf("Trying: %s%n", bob);
+            com.icecreamhead.adventofcode.util.Log.logf("Trying: %s%n", bob);
             if (safe(bob.toString(), true)) {
               return true;
             }
@@ -46,7 +46,7 @@ public class RedNosedReports {
       }
     }
 
-    System.out.printf("Accept: %s%n", Arrays.toString(l));
+    com.icecreamhead.adventofcode.util.Log.logf("Accept: %s%n", Arrays.toString(l));
 
     return true;
   }

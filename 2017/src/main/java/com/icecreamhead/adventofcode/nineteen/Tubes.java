@@ -20,7 +20,7 @@ public class Tubes {
   public Tubes(String input) {
     this.grid = Converter.multilineStringToCharacterGrid(input);
     this.length = grid.length * grid[0].length;
-    System.out.println("Grid size: " + grid.length + "x" + grid[0].length + "=" + length);
+    com.icecreamhead.adventofcode.util.Log.log("Grid size: " + grid.length + "x" + grid[0].length + "=" + length);
   }
 
   private static final List<String> PATHS = List.of("|", "-", "+", " ");
@@ -33,7 +33,7 @@ public class Tubes {
       try {
         String sym = getSym(next);
         if (sym != null && !PATHS.contains(sym)) {
-//          System.out.println(getSym(next));
+//          com.icecreamhead.adventofcode.util.Log.log(getSym(next));
           seen.add(getSym(next));
         }
         next = next(next);
@@ -57,7 +57,7 @@ public class Tubes {
   }
 
   private String getSym(Vector vector) {
-//    System.out.println("retrieving sym (" + vector.x + "," + vector.y + ") = '"+grid[vector.x][vector.y]+"'");
+//    com.icecreamhead.adventofcode.util.Log.log("retrieving sym (" + vector.x + "," + vector.y + ") = '"+grid[vector.x][vector.y]+"'");
     return grid[vector.x][vector.y];
   }
 
@@ -76,7 +76,7 @@ public class Tubes {
           } else if ((current.direction == LEFT || current.direction == RIGHT) && nextSym.equals("-")) {
             continue;
           }
-//          System.out.println("next=(" + v.x + "," + v.y + ")");
+//          com.icecreamhead.adventofcode.util.Log.log("next=(" + v.x + "," + v.y + ")");
           return v;
         } catch (Exception e) {
           // do nothing

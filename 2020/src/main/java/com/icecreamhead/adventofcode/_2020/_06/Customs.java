@@ -24,7 +24,7 @@ public class Customs {
         })
         .sum();
 
-    System.out.println(answer);
+    com.icecreamhead.adventofcode.util.Log.log(answer);
   }
 
 }

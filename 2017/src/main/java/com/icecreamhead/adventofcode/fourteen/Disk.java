@@ -33,7 +33,7 @@ public class Disk {
         if (disk[i][j]) {
           System.out.print("\nRegion start: (" + i + "," + j + ") contains ");
           exploreRegion(i, j);
-          System.out.println();
+          com.icecreamhead.adventofcode.util.Log.log();
           return true;
         }
       }

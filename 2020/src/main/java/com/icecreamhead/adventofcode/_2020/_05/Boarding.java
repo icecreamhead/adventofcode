@@ -25,7 +25,7 @@ public class Boarding {
 
     for (int i = 0; i < seats.length - 1; i++) {
       if (seats[i + 1] != seats[i] + 1) {
-        System.out.println(seats[i] + 1);
+        com.icecreamhead.adventofcode.util.Log.log(seats[i] + 1);
       }
     }
 

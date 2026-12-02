@@ -26,7 +26,7 @@ public class PassphraseTest extends TestCase {
   }
 
   public void testPart1Solution() throws Exception {
-    System.out.println("Q4P1: " + passphrase.countValidPart1(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q4P1: " + passphrase.countValidPart1(PUZZLE_INPUT));
   }
 
   public void testSortWord() throws Exception {
@@ -38,7 +38,7 @@ public class PassphraseTest extends TestCase {
   }
 
   public void testPart2Solution() throws Exception {
-    System.out.println("Q4P2: " + passphrase.countValidPart2(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q4P2: " + passphrase.countValidPart2(PUZZLE_INPUT));
   }
 
   private static final String PUZZLE_INPUT =

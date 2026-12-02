@@ -22,7 +22,7 @@ public class EncodingPart2 {
       if (answer != 0)
         break;
     }
-    System.out.println(answer);
+    com.icecreamhead.adventofcode.util.Log.log(answer);
   }
 
   private static long minPlusMaxInRange(int x, int y) {

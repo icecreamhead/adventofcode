@@ -13,12 +13,12 @@ class DustyShedTest {
   void part1() {
     assertThat(underTest.part1("sample.txt")).isEqualTo(186276);
 
-    System.out.println(underTest.part1("puzzle.txt"));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1("puzzle.txt"));
   }
   @Test
   void part2() {
     assertThat(underTest.part2("sample.txt")).isEqualTo(193050);
 
-    System.out.println(underTest.part2("puzzle.txt"));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part2("puzzle.txt"));
   }
 }

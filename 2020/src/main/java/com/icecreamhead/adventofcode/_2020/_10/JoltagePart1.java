@@ -19,7 +19,7 @@ public class JoltagePart1 {
     }
     differences[3]++;
 
-    System.out.println(differences[1] * differences[3]);
+    com.icecreamhead.adventofcode.util.Log.log(differences[1] * differences[3]);
   }
 
 

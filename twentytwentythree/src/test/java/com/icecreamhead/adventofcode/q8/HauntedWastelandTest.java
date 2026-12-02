@@ -22,7 +22,7 @@ class HauntedWastelandTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(underTest.steps(puzzle));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.steps(puzzle));
   }
   @Test
   void part2_sample() throws InterruptedException {
@@ -31,6 +31,6 @@ class HauntedWastelandTest {
   @Test
   @Disabled
   void part2_puzzle() throws InterruptedException {
-    System.out.println(underTest.steps2(puzzle));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.steps2(puzzle));
   }
 }

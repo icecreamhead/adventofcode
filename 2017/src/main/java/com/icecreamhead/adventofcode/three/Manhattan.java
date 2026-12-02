@@ -21,7 +21,7 @@ class Manhattan {
     getCoordsLoopy(input); // populate the map
     for (int i = 1; i < input; i++) {
       int x = getVal(getCoordsLoopy(i));
-//      System.out.println("Input " + i + ", getVal " + x + (x > input ? ">" : "<") + input);
+//      com.icecreamhead.adventofcode.util.Log.log("Input " + i + ", getVal " + x + (x > input ? ">" : "<") + input);
       if (x > input) {
         return x;
       }
@@ -30,7 +30,7 @@ class Manhattan {
   }
 
   private int[] getCoordsRecursive(int target, int current, boolean newPhase, int step, int len, Vector v) {
-    System.out.println(v + ": " + current);
+    com.icecreamhead.adventofcode.util.Log.log(v + ": " + current);
 
     if (current == target)
       return v.coords;
@@ -65,7 +65,7 @@ class Manhattan {
     while (current != target) {
       String k = toKey(v.coords);
       int val = calcVal(v.coords);
-//      System.out.println("Adding (" + k + "): " + val);
+//      com.icecreamhead.adventofcode.util.Log.log("Adding (" + k + "): " + val);
       values.put(k, val);
 
       if (step == len) {

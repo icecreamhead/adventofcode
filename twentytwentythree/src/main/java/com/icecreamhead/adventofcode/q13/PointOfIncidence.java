@@ -13,14 +13,14 @@ public class PointOfIncidence {
     return patterns.stream()
         .mapToLong(pattern -> {
           for (char[] chars : pattern) {
-            System.out.println(new String(chars));
+            com.icecreamhead.adventofcode.util.Log.log(new String(chars));
           }
 
           // look for horizontal reflection
           for (int i = 0; i < pattern.length - 1; i++) {
             if (Arrays.equals(pattern[i], pattern[i + 1])) {
               if (isHorizontalReflection(pattern, i)) {
-                System.out.println(100L * (i + 1));
+                com.icecreamhead.adventofcode.util.Log.log(100L * (i + 1));
                 return 100L * (i + 1);
               }
             }
@@ -31,7 +31,7 @@ public class PointOfIncidence {
           for (int i = 0; i < transposed.length - 1; i++) {
             if (Arrays.equals(transposed[i], transposed[i + 1])) {
               if (isHorizontalReflection(transposed, i)) {
-                System.out.println(i + 1);
+                com.icecreamhead.adventofcode.util.Log.log(i + 1);
                 return i + 1;
               }
             }
@@ -67,27 +67,27 @@ public class PointOfIncidence {
   long part2(List<char[][]> patterns) {
     return patterns.stream()
         .mapToLong(pattern -> {
-          System.out.println("before");
+          com.icecreamhead.adventofcode.util.Log.log("before");
           for (char[] chars : pattern) {
-            System.out.println(new String(chars));
+            com.icecreamhead.adventofcode.util.Log.log(new String(chars));
           }
           PrevReflection prev = part1Reflection(pattern);
-          System.out.println(prev);
+          com.icecreamhead.adventofcode.util.Log.log(prev);
 
           for (int y = 0; y < pattern.length; y++) {
             for (int x = 0; x < pattern[y].length; x++) {
 
               pattern[y][x] = pattern[y][x] == '#' ? '.' : '#';
-              System.out.println("after ("+x+","+y+")");
+              com.icecreamhead.adventofcode.util.Log.log("after ("+x+","+y+")");
               for (char[] chars : pattern) {
-                System.out.println(new String(chars));
+                com.icecreamhead.adventofcode.util.Log.log(new String(chars));
               }
 
               // look for horizontal reflection
               for (int i = 0; i < pattern.length - 1; i++) {
                 if (Arrays.equals(pattern[i], pattern[i + 1])) {
                   if (isHorizontalReflection(pattern, i) && !(prev.d == H && prev.idx == i)) {
-                    System.out.println("horizontal " +i + ": " + (100L * (i + 1)));
+                    com.icecreamhead.adventofcode.util.Log.log("horizontal " +i + ": " + (100L * (i + 1)));
                     return 100L * (i + 1);
                   }
                 }
@@ -98,7 +98,7 @@ public class PointOfIncidence {
               for (int i = 0; i < transposed.length - 1; i++) {
                 if (Arrays.equals(transposed[i], transposed[i + 1])) {
                   if (isHorizontalReflection(transposed, i) && !(prev.d == V && prev.idx == i)) {
-                    System.out.println("vertical " +i + ": " +(i + 1));
+                    com.icecreamhead.adventofcode.util.Log.log("vertical " +i + ": " +(i + 1));
                     return i + 1;
                   }
                 }

@@ -32,7 +32,7 @@ public class ChecksumTest extends TestCase {
       "3021\t3407\t218\t1043\t449\t214\t1594\t3244\t3097\t286\t114\t223\t1214\t3102\t257\t3345";
 
   public void testSolutionQ2P1() throws Exception {
-    System.out.println("Q2P1: " + checksum.solvePart1(puzzleInput));
+    com.icecreamhead.adventofcode.util.Log.log("Q2P1: " + checksum.solvePart1(puzzleInput));
   }
 
   private static final String PART_2_TEST_INPUT = "5 9 2 8\n9 4 7 3\n3 8 6 5";
@@ -42,6 +42,6 @@ public class ChecksumTest extends TestCase {
   }
 
   public void testSolutionQ2P2() throws Exception {
-    System.out.println("Q2P2: " + checksum.solvePart2(puzzleInput));
+    com.icecreamhead.adventofcode.util.Log.log("Q2P2: " + checksum.solvePart2(puzzleInput));
   }
 }

@@ -77,14 +77,14 @@ public class Swarm {
         toRemove.add(p);
       }
     }
-    System.out.println("Removing " + toRemove.size() + " particles at " + c);
+    com.icecreamhead.adventofcode.util.Log.log("Removing " + toRemove.size() + " particles at " + c);
     particles.removeAll(toRemove);
   }
 
   public void print() {
-    System.out.println("Particles (min distance=" + minRelativeDistance() + ")");
+    com.icecreamhead.adventofcode.util.Log.log("Particles (min distance=" + minRelativeDistance() + ")");
 //    for (int i = 0; i < particles.size(); i++) {
-//      System.out.println(i + ": "+particles.get(i));
+//      com.icecreamhead.adventofcode.util.Log.log(i + ": "+particles.get(i));
 //    }
   }
 }

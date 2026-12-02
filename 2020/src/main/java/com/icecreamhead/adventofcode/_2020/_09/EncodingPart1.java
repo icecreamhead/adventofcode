@@ -15,7 +15,7 @@ public class EncodingPart1 {
 
     for (int i = CANDIDATE_RANGE; i < VALUES.length; i++) {
       if (!isSumOfTwoCandidates(i)) {
-        System.out.println(VALUES[i]);
+        com.icecreamhead.adventofcode.util.Log.log(VALUES[i]);
         break;
       }
     }

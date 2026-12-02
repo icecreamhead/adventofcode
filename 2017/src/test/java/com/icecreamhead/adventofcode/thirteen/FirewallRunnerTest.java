@@ -29,13 +29,13 @@ public class FirewallRunnerTest {
       runner = new FirewallRunner(i);
       runner.run(TEST_INPUT);
     }
-    System.out.println("delay=" + i);
+    com.icecreamhead.adventofcode.util.Log.log("delay=" + i);
     assertThat(i).isEqualTo(10);
   }
 
   public void testPart1Solution() throws Exception {
     runner.run(PUZZLE_INPUT);
-    System.out.println(runner.severity());
+    com.icecreamhead.adventofcode.util.Log.log(runner.severity());
   }
 
   private static final String PUZZLE_INPUT =

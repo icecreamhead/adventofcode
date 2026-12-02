@@ -17,16 +17,16 @@ public class KnotRunner {
   public String runN(String in, int rounds) {
     for (int i = 0; i < rounds; i++) {
       in.chars().forEach(c -> {
-//        System.out.println("\nASCII: " + ((char) c) + "=" + c);
+//        com.icecreamhead.adventofcode.util.Log.log("\nASCII: " + ((char) c) + "=" + c);
         knot.round(c);
       });
       for (int j : new int[]{17, 31, 73, 47, 23}) {
-//        System.out.println("\nSuffix: " + j);
+//        com.icecreamhead.adventofcode.util.Log.log("\nSuffix: " + j);
         knot.round(j);
       }
     }
     int[] dense = knot.dense();
-//    System.out.println("\nDense: " + Arrays.toString(dense));
+//    com.icecreamhead.adventofcode.util.Log.log("\nDense: " + Arrays.toString(dense));
     return hash(dense);
   }
 
@@ -37,7 +37,7 @@ public class KnotRunner {
       if (s.length() == 1) s = "0" + s;
       bob.append(s);
     }
-//    System.out.println("Hash: " + bob.toString());
+//    com.icecreamhead.adventofcode.util.Log.log("Hash: " + bob.toString());
     return bob.toString();
   }
 

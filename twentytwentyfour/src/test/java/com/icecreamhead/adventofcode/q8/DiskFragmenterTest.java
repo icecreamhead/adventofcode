@@ -51,7 +51,7 @@ class DiskFragmenterTest {
 
   @Test
   void pt1_puzzle() {
-    System.out.println(underTest.pt1(InputLoader.loadString("q8/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt1(InputLoader.loadString("q8/puzzle.txt")));
   }
 
   @Test
@@ -64,7 +64,7 @@ class DiskFragmenterTest {
   void pt2_puzzle() {
     String in = InputLoader.loadString("q8/puzzle.txt");
     assertThat(in.length()).isEqualTo(19_999);
-    System.out.println(underTest.pt2(in));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt2(in));
   }
 
   @Test

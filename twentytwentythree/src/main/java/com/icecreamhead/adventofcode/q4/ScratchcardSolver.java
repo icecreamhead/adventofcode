@@ -52,19 +52,19 @@ public class ScratchcardSolver {
         int total = 0;
 
         for (Scratchcard card : cards) {
-            System.out.printf("Evaluating card %d...%n", card.id);
+            com.icecreamhead.adventofcode.util.Log.logf("Evaluating card %d...%n", card.id);
             int copies = cardCount.compute(card.id, (k, v) -> v == null ? 1 : v);
-            System.out.printf("> We have %d copies and each has %d winners%n", copies, card.countMatchingNumbers());
+            com.icecreamhead.adventofcode.util.Log.logf("> We have %d copies and each has %d winners%n", copies, card.countMatchingNumbers());
             for (int i = card.id + 1; i <= card.id + card.countMatchingNumbers(); i++) {
-                System.out.printf(">> Card %d: %d + %d = ", i, cardCount.get(i) == null ? 1 : cardCount.get(i), cardCount.get(card.id));
+                com.icecreamhead.adventofcode.util.Log.logf(">> Card %d: %d + %d = ", i, cardCount.get(i) == null ? 1 : cardCount.get(i), cardCount.get(card.id));
                 cardCount.compute(i, (k, v) -> cardCount.get(card.id) + (v == null ? 1 : v));
-                System.out.printf("%d%n", cardCount.get(i));
+                com.icecreamhead.adventofcode.util.Log.logf("%d%n", cardCount.get(i));
             }
             total += cardCount.get(card.id);
-            System.out.printf("Total is now %d%n", total);
+            com.icecreamhead.adventofcode.util.Log.logf("Total is now %d%n", total);
         }
 //    long sum = cardCount.values().stream().mapToLong(Integer::longValue).sum();
-        System.out.printf("%nOverall we have %d scratchcards!%n", total);
+        com.icecreamhead.adventofcode.util.Log.logf("%nOverall we have %d scratchcards!%n", total);
         return total;
     }
 

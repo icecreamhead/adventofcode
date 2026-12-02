@@ -19,11 +19,11 @@ public class DefragmenterTest extends TestCase {
   }
 
   public void testPart2Solution() throws Exception {
-    System.out.println(defragmenter.evaluateRegions(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(defragmenter.evaluateRegions(PUZZLE_INPUT));
   }
 
   public void testPart1Solution() throws Exception {
-    System.out.println(defragmenter.evaluateUsedBits(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(defragmenter.evaluateUsedBits(PUZZLE_INPUT));
   }
 
   public void testHashToBinary() throws Exception {

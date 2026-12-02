@@ -14,7 +14,7 @@ public class PulsePropagation {
     Map<String, Module> modulesByName = input.stream()
         .map(module -> {
           if (module.contains("rx")) {
-            System.out.println(module);
+            com.icecreamhead.adventofcode.util.Log.log(module);
           }
           String[] parts = module.split("->");
           String source = parts[0].strip();
@@ -48,7 +48,7 @@ public class PulsePropagation {
         if (msg.pulse == Pulse.HIGH) high++; else low++;
       }
     }
-//    System.out.println("high=" + high +" low="+low);
+//    com.icecreamhead.adventofcode.util.Log.log("high=" + high +" low="+low);
     return high * low;
   }
 

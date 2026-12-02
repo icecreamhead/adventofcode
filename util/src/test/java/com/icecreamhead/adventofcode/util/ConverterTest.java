@@ -28,7 +28,7 @@ public class ConverterTest {
             "     +B-+  +--+ \n");
     assertThat(grid).hasSize(6).allMatch(y -> y.length == 16);
 //    for (String[] strings : grid) {
-//      System.out.println(Arrays.toString(strings));
+//      com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(strings));
 //    }
   }
 }

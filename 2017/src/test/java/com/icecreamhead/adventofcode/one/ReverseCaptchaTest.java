@@ -32,7 +32,7 @@ public class ReverseCaptchaTest {
 
   @Test
   public void part1Solve() throws Exception {
-    System.out.println("Q1P1 Solution: " + captcha.solvePart1(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q1P1 Solution: " + captcha.solvePart1(PUZZLE_INPUT));
   }
 
   @Test
@@ -62,7 +62,7 @@ public class ReverseCaptchaTest {
 
   @Test
   public void part2Solve() throws Exception {
-    System.out.println("Q1P2 Solution: " + captcha.solvePart2(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q1P2 Solution: " + captcha.solvePart2(PUZZLE_INPUT));
   }
 
 }

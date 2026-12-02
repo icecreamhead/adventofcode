@@ -17,7 +17,7 @@ class CubeConundrumTest {
 
     @Test
     void part1_puzzle() {
-        System.out.println(conundrum.part1(InputLoader.loadLines("q2/puzzle.txt")));
+        com.icecreamhead.adventofcode.util.Log.log(conundrum.part1(InputLoader.loadLines("q2/puzzle.txt")));
     }
 
     @Test
@@ -27,6 +27,6 @@ class CubeConundrumTest {
 
     @Test
     void part2_puzzle() {
-        System.out.println(conundrum.part2(InputLoader.loadLines("q2/puzzle.txt")));
+        com.icecreamhead.adventofcode.util.Log.log(conundrum.part2(InputLoader.loadLines("q2/puzzle.txt")));
     }
 }

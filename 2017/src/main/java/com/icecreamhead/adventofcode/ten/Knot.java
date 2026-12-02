@@ -16,8 +16,8 @@ public class Knot {
   }
 
   void round(int len) {
-//    System.out.println("input=" + len + " current=" + current + " skip=" + skip);
-//    System.out.println("Reversing " + current + " to " + (current + len - 1));
+//    com.icecreamhead.adventofcode.util.Log.log("input=" + len + " current=" + current + " skip=" + skip);
+//    com.icecreamhead.adventofcode.util.Log.log("Reversing " + current + " to " + (current + len - 1));
     Stack<Integer> stack = new Stack<>();
     for (int i = 0; i < len; i++) {
       stack.push(numbers[(current + i) % numbers.length]);

@@ -24,7 +24,7 @@ public class Conjunction extends Module {
     receiverPrevPulse.put(source, pulse);
 
     if (name.equals("gq") && List.of("xj", "qs", "kz", "km").contains(source) && pulse == HIGH && press < 5000)
-      System.out.println(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + " (" + press + ")");
+      com.icecreamhead.adventofcode.util.Log.log(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + " (" + press + ")");
 
     receivers.forEach(r -> {
       queue.add(new Msg(name, r, receiverPrevPulse.values().stream().allMatch(HIGH::equals) ? LOW : HIGH));

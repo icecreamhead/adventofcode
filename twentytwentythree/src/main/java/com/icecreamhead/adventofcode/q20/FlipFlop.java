@@ -14,7 +14,7 @@ public class FlipFlop extends Module {
 
   @Override
   void signal(String source, Pulse pulse, ArrayDeque<Msg> queue, long press) {
-//    System.out.println(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + "(" + press + ")");
+//    com.icecreamhead.adventofcode.util.Log.log(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + "(" + press + ")");
     if (pulse == Pulse.LOW) {
       state = !state;
       receivers.forEach(r -> queue.add(new Msg(name, r, state ? Pulse.HIGH : Pulse.LOW)));

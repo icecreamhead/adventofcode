@@ -16,7 +16,7 @@ public class Conway {
 
     next(INITIAL_CUBES);
     int count = countActiveNeighbours(0, 2, 1, INITIAL_CUBES);
-    System.out.println(count);
+    com.icecreamhead.adventofcode.util.Log.log(count);
 
     for (int i = 0; i < 6; i++) {
 
@@ -31,7 +31,7 @@ public class Conway {
     for (int z = 0; z < cubes.length; z++) {
       for (int y = 0; y < cubes[z].length; y++) {
         for (int x = 0; x < cubes[z][y].length; x++) {
-          System.out.printf("%d,%d,%d=%c\n", x, y, z, cubes[z][y][x]);
+          com.icecreamhead.adventofcode.util.Log.logf("%d,%d,%d=%c\n", x, y, z, cubes[z][y][x]);
         }
       }
     }
@@ -48,7 +48,7 @@ public class Conway {
         char[] yLayer = zLayer[y_];
         for (int x_ = Math.max(0, x - 1); x_ < Math.min(yLayer.length, x + 2); x_++) {
           if (x_ == x && y_ == y && z_ == z) continue;
-//          System.out.printf("%d,%d,%d=%c\n", x_, y_, z_, yLayer[x_]);
+//          com.icecreamhead.adventofcode.util.Log.logf("%d,%d,%d=%c\n", x_, y_, z_, yLayer[x_]);
           if (yLayer[x_] == ACTIVE) count++;
         }
       }

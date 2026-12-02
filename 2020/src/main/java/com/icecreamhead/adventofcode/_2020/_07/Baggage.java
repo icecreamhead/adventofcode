@@ -30,9 +30,9 @@ public class Baggage {
     }
 
     // Part 1
-    System.out.println(rulesMap.keySet().stream().filter(Baggage::canHoldShinyGold).count());
+    com.icecreamhead.adventofcode.util.Log.log(rulesMap.keySet().stream().filter(Baggage::canHoldShinyGold).count());
     // Part 2
-    System.out.println(totalBagsInside("shiny gold") - 1);
+    com.icecreamhead.adventofcode.util.Log.log(totalBagsInside("shiny gold") - 1);
   }
 
   private static boolean canHoldShinyGold(String bag) {

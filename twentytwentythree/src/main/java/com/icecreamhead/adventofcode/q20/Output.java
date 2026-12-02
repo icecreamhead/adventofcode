@@ -12,7 +12,7 @@ public class Output extends Module {
 
   @Override
   void signal(String source, Pulse pulse, ArrayDeque<Msg> queue, long press) {
-//    System.out.println(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + " (" + press + ")");
+//    com.icecreamhead.adventofcode.util.Log.log(getClass().getSimpleName() + " " + source + " -" + pulse.name().toLowerCase() + "-> " + name + " (" + press + ")");
   }
 
 }

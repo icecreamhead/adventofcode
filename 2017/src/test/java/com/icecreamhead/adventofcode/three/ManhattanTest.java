@@ -25,7 +25,7 @@ public class ManhattanTest extends TestCase {
   }
 
   public void testPart1Solution() throws Exception {
-    System.out.println("Q3P1: " + manhattan.solvePart1(277678));
+    com.icecreamhead.adventofcode.util.Log.log("Q3P1: " + manhattan.solvePart1(277678));
   }
 
 
@@ -38,7 +38,7 @@ public class ManhattanTest extends TestCase {
   }
 
   public void testPart2Solution() throws Exception {
-    System.out.println("Q3P2: " + manhattan.solvePart2(277678));
+    com.icecreamhead.adventofcode.util.Log.log("Q3P2: " + manhattan.solvePart2(277678));
   }
 
 }

@@ -33,7 +33,7 @@ class StepCounterTest {
 
   @Test
   void part1_puzzle() {
-    System.out.println(underTest.part1(PUZZLE, 64));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(PUZZLE, 64));
   }
 
 
@@ -59,7 +59,7 @@ class StepCounterTest {
   @Test
   @Disabled
   void part2_puzzle() {
-    System.out.println(underTest.part2(PUZZLE, 26501365));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part2(PUZZLE, 26501365));
   }
 
 }

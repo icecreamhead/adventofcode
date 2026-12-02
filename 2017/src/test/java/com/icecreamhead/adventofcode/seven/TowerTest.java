@@ -33,7 +33,7 @@ public class TowerTest {
 
     assertThat(matcher.matches()).isTrue();
     for (int i = 1; i < matcher.groupCount(); i++) {
-      System.out.println(matcher.group(i));
+      com.icecreamhead.adventofcode.util.Log.log(matcher.group(i));
     }
     assertThat(matcher.groupCount()).isEqualTo(4);
     assertThat(matcher.group(1)).isEqualTo("ugml");
@@ -46,7 +46,7 @@ public class TowerTest {
 
     assertThat(matcher.matches()).isTrue();
     for (int i = 1; i < matcher.groupCount(); i++) {
-      System.out.println(matcher.group(i));
+      com.icecreamhead.adventofcode.util.Log.log(matcher.group(i));
     }
     assertThat(matcher.groupCount()).isEqualTo(4);
     assertThat(matcher.group(1)).isEqualTo("pbga");
@@ -63,11 +63,11 @@ public class TowerTest {
   }
 
   public void testPart1Solution() throws Exception {
-    System.out.println(resolver.findRoot(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(resolver.findRoot(PUZZLE_INPUT));
   }
 
   public void testPart2Solution() throws Exception {
-    System.out.println(resolver.findIncorrectWeight(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(resolver.findIncorrectWeight(PUZZLE_INPUT));
   }
 
   private static final String PUZZLE_INPUT = "hndzyx (28)\n" +

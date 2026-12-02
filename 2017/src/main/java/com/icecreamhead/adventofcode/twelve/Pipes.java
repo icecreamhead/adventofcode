@@ -31,7 +31,7 @@ public class Pipes {
     while (!connections.isEmpty()) {
       groups++;
       Integer start = new ArrayList<>(connections.keySet()).get(0);
-      System.out.println("NEW GROUP! START=" + start);
+      com.icecreamhead.adventofcode.util.Log.log("NEW GROUP! START=" + start);
       final Set<Integer> sources = new HashSet<>();
       count(connections, sources, start);
       for (Integer source : sources) {
@@ -44,17 +44,17 @@ public class Pipes {
 
   private static int count(Map<Integer, List<Integer>> conns, Set<Integer> seenSources, Integer source) {
     if (seenSources.contains(source)) {
-      System.out.println("Already evaluated " + source);
+      com.icecreamhead.adventofcode.util.Log.log("Already evaluated " + source);
       return seenSources.size();
     } else {
-      System.out.println("Adding source " + source);
+      com.icecreamhead.adventofcode.util.Log.log("Adding source " + source);
       seenSources.add(source);
       for (Integer dest : conns.get(source)) {
-        System.out.println("Evaluating dest " + dest);
+        com.icecreamhead.adventofcode.util.Log.log("Evaluating dest " + dest);
         count(conns, seenSources, dest);
       }
     }
-    System.out.println("Returning " + seenSources.size());
+    com.icecreamhead.adventofcode.util.Log.log("Returning " + seenSources.size());
     return seenSources.size();
   }
 }

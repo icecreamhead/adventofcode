@@ -16,7 +16,7 @@ public class PipeMaze {
       tmp = pos;
       pos = pos.next(prev, input);
       prev = tmp;
-//            System.out.println(pos);
+//            com.icecreamhead.adventofcode.util.Log.log(pos);
       x++;
     } while (pos.tile != 'S');
 
@@ -27,7 +27,7 @@ public class PipeMaze {
 
     Set<Pos> pipes = new HashSet<>();
     Pos pos = findStart(input);
-    System.out.println("Start: " + pos);
+    com.icecreamhead.adventofcode.util.Log.log("Start: " + pos);
     pipes.add(pos);
 
     long x = 0;
@@ -41,13 +41,13 @@ public class PipeMaze {
       }
       pipes.add(pos);
       prev = tmp;
-//            System.out.println(pos);
+//            com.icecreamhead.adventofcode.util.Log.log(pos);
       x++;
     } while (pos.tile != 'S');
     last = prev;
-    System.out.printf("First: %s Last: %s%n", first, last);
+    com.icecreamhead.adventofcode.util.Log.logf("First: %s Last: %s%n", first, last);
 //    for (char[] chars : input) {
-//      System.out.println(new String(chars));
+//      com.icecreamhead.adventofcode.util.Log.log(new String(chars));
 //    }
     input[pos.y][pos.x] = inferStartTile(first, last);
 
@@ -56,8 +56,8 @@ public class PipeMaze {
 
     for (int rowi = 0; rowi < input.length; rowi++) {
       char entryCorner = '!';
-//      System.out.println(new String(input[rowi]));
-//      System.out.printf("%s ", new String(input[rowi]));
+//      com.icecreamhead.adventofcode.util.Log.log(new String(input[rowi]));
+//      com.icecreamhead.adventofcode.util.Log.logf("%s ", new String(input[rowi]));
       for (int coli = 0; coli < input[rowi].length; coli++) {
         int y_ = rowi, x_ = coli;
         char tile = input[y_][x_];
@@ -73,13 +73,13 @@ public class PipeMaze {
 //                        System.err.printf("Inc pipesCrossed %s(%d,%d) [%s]%n", tile, x_,y_, entryCorner);
             entryCorner = '!';
             inside = !inside;
-//            System.out.println(" => "+ (inside?"inside":"outside"));
+//            com.icecreamhead.adventofcode.util.Log.log(" => "+ (inside?"inside":"outside"));
           } else if ((entryCorner == 'F' && tile == '7') || (entryCorner == 'L' && tile == 'J')) {
             entryCorner = '!';
-//            System.out.println(" => "+ (inside?"inside":"outside"));
+//            com.icecreamhead.adventofcode.util.Log.log(" => "+ (inside?"inside":"outside"));
           }
         } else if (inside) {
-//                    System.out.printf("Adding %s(%d,%d)%n", tile, x_, y_);
+//                    com.icecreamhead.adventofcode.util.Log.logf("Adding %s(%d,%d)%n", tile, x_, y_);
 //          System.out.print("o");
           count++;
         }
@@ -87,7 +87,7 @@ public class PipeMaze {
 //          System.out.print(".");
 //        }
       }
-//      System.out.println();
+//      com.icecreamhead.adventofcode.util.Log.log();
     }
 
     return count;

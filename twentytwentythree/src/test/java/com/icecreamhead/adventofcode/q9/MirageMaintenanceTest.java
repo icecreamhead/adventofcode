@@ -22,7 +22,7 @@ class MirageMaintenanceTest {
     }
     @Test
     void part1_puzzle() {
-        System.out.println(underTest.part1(puzzle));
+        com.icecreamhead.adventofcode.util.Log.log(underTest.part1(puzzle));
     }
 
     @Test
@@ -31,7 +31,7 @@ class MirageMaintenanceTest {
     }
     @Test
     void part2_puzzle() {
-        System.out.println(underTest.part2(puzzle));
+        com.icecreamhead.adventofcode.util.Log.log(underTest.part2(puzzle));
     }
 
 }

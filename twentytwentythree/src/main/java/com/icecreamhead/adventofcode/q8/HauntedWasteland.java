@@ -56,7 +56,7 @@ public class HauntedWasteland {
 //        String[] nodes = new String[]{"XQA","SKA"};
         Long[] firstNodeFinish = new Long[nodes.length];
         Long[] loopPeriod = new Long[nodes.length];
-        System.out.println(Arrays.toString(nodes));
+        com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(nodes));
         long finishCount = 0;
         while (finishCount != nodes.length) {
             for (int j = 0; j < nodes.length; j++) {
@@ -77,9 +77,9 @@ public class HauntedWasteland {
             i++;
             finishCount = Arrays.stream(nodes).filter(node -> node.endsWith("Z")).count();
 //            if (finishCount > 0)
-//                System.out.printf("%d: %s (%d)%n", finishCount, Arrays.toString(nodes), i);
+//                com.icecreamhead.adventofcode.util.Log.logf("%d: %s (%d)%n", finishCount, Arrays.toString(nodes), i);
 //            if (Arrays.stream(firstNodeFinish).allMatch(Objects::nonNull))
-//                System.out.println(Arrays.toString(firstNodeFinish) + ": " + Arrays.toString(loopPeriod));
+//                com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(firstNodeFinish) + ": " + Arrays.toString(loopPeriod));
             if (Arrays.stream(loopPeriod).allMatch(Objects::nonNull))
                 break;
 //            Thread.sleep(1000);
@@ -88,18 +88,18 @@ public class HauntedWasteland {
         while (!allEqual(firstNodeFinish)) {
             int ix = lowestIdx(firstNodeFinish);
             firstNodeFinish[ix] = firstNodeFinish[ix] + loopPeriod[ix];
-//            System.out.println(Arrays.toString(firstNodeFinish));
+//            com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(firstNodeFinish));
 //            Thread.sleep(1000);
 //            if (firstNodeFinish[ix] > 1200000) throw new IllegalStateException();
         }
-        System.out.println(Arrays.toString(firstNodeFinish));
+        com.icecreamhead.adventofcode.util.Log.log(Arrays.toString(firstNodeFinish));
 
         return firstNodeFinish[0];
     }
 
     private static boolean allEqual(Long[] a) {
         for (int i = 0; i < a.length - 1; i++) {
-//            System.out.printf("%d == %d => %s%n",a[i],a[i+1],(long) a[i] != (long) a[i+1]);
+//            com.icecreamhead.adventofcode.util.Log.logf("%d == %d => %s%n",a[i],a[i+1],(long) a[i] != (long) a[i+1]);
             if ((long) a[i] != (long) a[i+1]) return false;
         }
         return true;
@@ -108,9 +108,9 @@ public class HauntedWasteland {
         long l = Long.MAX_VALUE;
         int lx = Integer.MAX_VALUE;
         for (int i = 0; i < a.length; i++) {
-//            System.out.println(a[i] + " vs " + l);
+//            com.icecreamhead.adventofcode.util.Log.log(a[i] + " vs " + l);
             if (a[i] < l) {
-//                System.out.println("l := "+a[i]);
+//                com.icecreamhead.adventofcode.util.Log.log("l := "+a[i]);
                 l = a[i];
                 lx = i;
             }

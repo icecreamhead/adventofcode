@@ -20,7 +20,7 @@ public class StepCounter {
     input[start.y][start.x] = '.';
 
 //    for (char[] chars : input) {
-//      System.out.println(new String(chars));
+//      com.icecreamhead.adventofcode.util.Log.log(new String(chars));
 //    }
 
     return findPositionsP2(input, Set.of(start), steps, LocalTime.now()).size();
@@ -45,7 +45,7 @@ public class StepCounter {
     if (remainingSteps == 0) return currentPositions;
     LocalTime now = LocalTime.now();
 //    Duration expected = Duration.ofNanos((now.toNanoOfDay() - last.toNanoOfDay()) * remainingSteps);
-//    System.out.println(remainingSteps + ": " + last + " => " + now + " Expected " + now.plus(expected) + " (" + DurationFormatUtils.formatDurationHMS(expected.toMillis()) + ")");
+//    com.icecreamhead.adventofcode.util.Log.log(remainingSteps + ": " + last + " => " + now + " Expected " + now.plus(expected) + " (" + DurationFormatUtils.formatDurationHMS(expected.toMillis()) + ")");
 
     HashSet<Pos> positions = new HashSet<>();
 
@@ -56,7 +56,7 @@ public class StepCounter {
       if (validP2(map, pos.x , pos.y - 1)) positions.add(new Pos(pos.x, pos.y - 1));
     }
 
-//    System.out.println(positions);
+//    com.icecreamhead.adventofcode.util.Log.log(positions);
 
 //    print(map, positions);
 
@@ -72,9 +72,9 @@ public class StepCounter {
   private static void print(char[][] map, Set<Pos> positions) {
     for (int y = 0; y < map.length; y++) {
       for (int x = 0; x < map[y].length; x++) {
-        System.out.printf("%s", positions.contains(new Pos(x, y)) ? "O" : map[y][x]);
+        com.icecreamhead.adventofcode.util.Log.logf("%s", positions.contains(new Pos(x, y)) ? "O" : map[y][x]);
       }
-      System.out.println();
+      com.icecreamhead.adventofcode.util.Log.log();
     }
   }
 
@@ -93,7 +93,7 @@ public class StepCounter {
     if (x_ < 0) x_ += map[0].length;
 
 //    if (x < 0 || x > map[0].length || y < 0 || y > map.length) {
-//      System.out.printf("(%d,%d) => (%d, %d) => %s%n", x, y, x_, y_, map[y_][x_] == '.' ? "valid" : "not valid");
+//      com.icecreamhead.adventofcode.util.Log.logf("(%d,%d) => (%d, %d) => %s%n", x, y, x_, y_, map[y_][x_] == '.' ? "valid" : "not valid");
 //      try {
 //        Thread.sleep(1000);
 //      } catch (InterruptedException e) {

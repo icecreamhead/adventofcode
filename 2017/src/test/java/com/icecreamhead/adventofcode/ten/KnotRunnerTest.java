@@ -41,13 +41,13 @@ public class KnotRunnerTest extends TestCase {
 
   public void testPart2Solution() throws Exception {
     KnotRunner knotRunner = new KnotRunner(256);
-    System.out.println(knotRunner.runN(PUZZLE_INPUT, 64));
+    com.icecreamhead.adventofcode.util.Log.log(knotRunner.runN(PUZZLE_INPUT, 64));
   }
 
   public void testPart1Solution() throws Exception {
     KnotRunner knotRunner = new KnotRunner(256);
     knotRunner.runOnce(PUZZLE_INPUT);
-    System.out.println(knotRunner.output());
+    com.icecreamhead.adventofcode.util.Log.log(knotRunner.output());
   }
 
   public void testHash() throws Exception {

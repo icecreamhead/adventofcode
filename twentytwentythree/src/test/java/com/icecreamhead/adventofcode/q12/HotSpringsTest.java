@@ -27,7 +27,7 @@ class HotSpringsTest {
   }
   @Test
   void part1_puzzle() {
-    System.out.println(underTest.part1(PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(PUZZLE));
   }
 
   @Test

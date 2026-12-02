@@ -38,13 +38,13 @@ public class ParabolicReflectorDish {
 
         if (anchor2Ix != -1 && anchor1Ix != -1 && anchor1 == lE && anchor2 == lE && !jumpedToWarpSpeed) {
           long period = anchor2Ix - anchor1Ix;
-          System.out.printf("%d:%d %d:%d %d:%d ==> period is %d%n", anchor1Ix, anchor1, anchor2Ix, anchor2, i, lE, anchor2Ix - anchor1Ix);
+          com.icecreamhead.adventofcode.util.Log.logf("%d:%d %d:%d %d:%d ==> period is %d%n", anchor1Ix, anchor1, anchor2Ix, anchor2, i, lE, anchor2Ix - anchor1Ix);
 //          long jump = period * (((1_000_000_000 - 1000) / period) - period);
-//          System.out.printf("Adding %d to i (%d => %d)%n", jump, i, i + jump);
+//          com.icecreamhead.adventofcode.util.Log.logf("Adding %d to i (%d => %d)%n", jump, i, i + jump);
 //          i += jump;
           while (i < 1_000_000_000) i += period;
           i -= period;
-          System.out.println("Fast-forwarded to end! i is now " + i);
+          com.icecreamhead.adventofcode.util.Log.log("Fast-forwarded to end! i is now " + i);
           jumpedToWarpSpeed = true;
         } else if (anchor2Ix == -1 && anchor1 == lE) {
           anchor2Ix = i;
@@ -54,7 +54,7 @@ public class ParabolicReflectorDish {
           anchor1 = lE;
         }
 //        if (i > 999_999_980) {
-//          System.out.printf("%d => %d%n", i, lE);
+//          com.icecreamhead.adventofcode.util.Log.logf("%d => %d%n", i, lE);
 //        }
       }
     }
@@ -86,7 +86,7 @@ public class ParabolicReflectorDish {
         // first see if there are any boulders in this row that we can move up (skip first row)
         if (rowi > 0) {
           if (row[coli] == 'O' && nextSpace[coli] != -1) {
-//            System.out.printf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[coli]);
+//            com.icecreamhead.adventofcode.util.Log.logf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[coli]);
             input[nextSpace[coli]][coli] = 'O';
             row[coli] = '.';
             nextSpace[coli]++;
@@ -94,11 +94,11 @@ public class ParabolicReflectorDish {
         }
 
         // then update the status for the next iteration
-//        System.out.printf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, row[coli], 'O', row[coli] == 'O');
+//        com.icecreamhead.adventofcode.util.Log.logf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, row[coli], 'O', row[coli] == 'O');
         if (row[coli] == 'O' || row[coli] == '#') {
           nextSpace[coli] = -1;
         } else if (row[coli] == '.' && nextSpace[coli] == -1) {
-//          System.out.printf("Setting nextSpace (%d,%d)%n", coli, rowi);
+//          com.icecreamhead.adventofcode.util.Log.logf("Setting nextSpace (%d,%d)%n", coli, rowi);
           nextSpace[coli] = rowi;
         }
       }
@@ -115,7 +115,7 @@ public class ParabolicReflectorDish {
         // first see if there are any boulders in this row that we can move up (skip first col)
         if (coli > 0) {
           if (input[rowi][coli] == 'O' && nextSpace[rowi] != -1) {
-//            System.out.printf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[rowi]);
+//            com.icecreamhead.adventofcode.util.Log.logf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[rowi]);
             input[rowi][nextSpace[rowi]] = 'O';
             input[rowi][coli] = '.';
             nextSpace[rowi]++;
@@ -123,11 +123,11 @@ public class ParabolicReflectorDish {
         }
 
         // then update the status for the next iteration
-//        System.out.printf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, input[rowi][coli], 'O', input[rowi][coli] == 'O');
+//        com.icecreamhead.adventofcode.util.Log.logf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, input[rowi][coli], 'O', input[rowi][coli] == 'O');
         if (input[rowi][coli] == 'O' || input[rowi][coli] == '#') {
           nextSpace[rowi] = -1;
         } else if (input[rowi][coli] == '.' && nextSpace[rowi] == -1) {
-//          System.out.printf("Setting nextSpace[%d]=%d%n", rowi, coli);
+//          com.icecreamhead.adventofcode.util.Log.logf("Setting nextSpace[%d]=%d%n", rowi, coli);
           nextSpace[rowi] = coli;
         }
       }
@@ -170,7 +170,7 @@ public class ParabolicReflectorDish {
         // first see if there are any boulders in this row that we can move up (skip first col)
         if (coli < input[0].length - 1) {
           if (input[rowi][coli] == 'O' && nextSpace[rowi] != -1) {
-//            System.out.printf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[rowi]);
+//            com.icecreamhead.adventofcode.util.Log.logf("Moving boulder at (%d,%d) to (%d,%d)%n", coli, rowi, coli, nextSpace[rowi]);
             input[rowi][nextSpace[rowi]] = 'O';
             input[rowi][coli] = '.';
             nextSpace[rowi]--;
@@ -178,11 +178,11 @@ public class ParabolicReflectorDish {
         }
 
         // then update the status for the next iteration
-//        System.out.printf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, input[rowi][coli], 'O', input[rowi][coli] == 'O');
+//        com.icecreamhead.adventofcode.util.Log.logf("(%d,%d): '%s' == '%s'? %s%n", coli, rowi, input[rowi][coli], 'O', input[rowi][coli] == 'O');
         if (input[rowi][coli] == 'O' || input[rowi][coli] == '#') {
           nextSpace[rowi] = -1;
         } else if (input[rowi][coli] == '.' && nextSpace[rowi] == -1) {
-//          System.out.printf("Setting nextSpace[%d]=%d%n", rowi, coli);
+//          com.icecreamhead.adventofcode.util.Log.logf("Setting nextSpace[%d]=%d%n", rowi, coli);
           nextSpace[rowi] = coli;
         }
       }
@@ -191,9 +191,9 @@ public class ParabolicReflectorDish {
 
   private static void printGrid(char[][] input) {
     for (char[] line : input) {
-      System.out.println(new String(line));
+      com.icecreamhead.adventofcode.util.Log.log(new String(line));
     }
-    System.out.println();
+    com.icecreamhead.adventofcode.util.Log.log();
   }
 
 }

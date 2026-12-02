@@ -30,11 +30,11 @@ public class HexesTest extends TestCase {
   }
 
   public void testSolvePart1() throws Exception {
-    System.out.println(runner.distance(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(runner.distance(PUZZLE_INPUT));
   }
 
   public void testSolvePart2() throws Exception {
-    System.out.println(runner.furthest(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(runner.furthest(PUZZLE_INPUT));
   }
 
   public void testReducer() throws Exception {

@@ -43,12 +43,12 @@ class AplentyTest {
   @Test
   void part1_puzzle() {
     String[] parts = PUZZLE.split("\n\n");
-    System.out.println(underTest.part1(parts[0].lines().toList(), parts[1].lines().toList()));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(parts[0].lines().toList(), parts[1].lines().toList()));
   }
 
   @Test
   void part2_puzzle() {
     String[] parts = PUZZLE.split("\n\n");
-    System.out.println(underTest.part2(parts[0].lines().toList()));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.part2(parts[0].lines().toList()));
   }
 }

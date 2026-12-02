@@ -17,7 +17,7 @@ class CeresSearchTest {
 
   @Test
   void pt1_puzzle() {
-    System.out.println(underTest.pt1(InputLoader.loadGrid("q4/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt1(InputLoader.loadGrid("q4/puzzle.txt")));
   }
 
   @Test
@@ -27,6 +27,6 @@ class CeresSearchTest {
 
   @Test
   void pt2_puzzle() {
-    System.out.println(underTest.pt2(InputLoader.loadGrid("q4/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt2(InputLoader.loadGrid("q4/puzzle.txt")));
   }
 }

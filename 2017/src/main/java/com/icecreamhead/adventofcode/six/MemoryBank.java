@@ -33,11 +33,11 @@ public class MemoryBank {
       }
     }
     blocks[idx] = 0;
-//    System.out.println(idx + ":" + count);
+//    com.icecreamhead.adventofcode.util.Log.log(idx + ":" + count);
     // Do the redisribution
     do {
       idx = (idx + 1) % blocks.length;
-//      System.out.println("blocks[" + idx + "]=" + blocks[idx] + " -> " + (blocks[idx] + 1));
+//      com.icecreamhead.adventofcode.util.Log.log("blocks[" + idx + "]=" + blocks[idx] + " -> " + (blocks[idx] + 1));
       blocks[idx]++;
       count--;
     } while (count > 0);

@@ -8,7 +8,7 @@ public class MemoryRunner {
     MemoryBank memoryBank = new MemoryBank(stringWithTabsToIntArray(input));
     while (!memoryBank.done()) {
       memoryBank = memoryBank.next();
-      System.out.println(memoryBank);
+      com.icecreamhead.adventofcode.util.Log.log(memoryBank);
     }
     ;
 

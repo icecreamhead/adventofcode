@@ -23,7 +23,7 @@ public class TobogganSlide {
         .reduce((x, y) -> x * y)
         .getAsLong();
 
-    System.out.println(total);
+    com.icecreamhead.adventofcode.util.Log.log(total);
   }
 
   static class Coord {

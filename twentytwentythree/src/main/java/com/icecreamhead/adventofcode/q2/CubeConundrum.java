@@ -62,7 +62,7 @@ class CubeConundrum {
 
                     return new Game(id, drawnCubes);
                 })
-                .peek(System.out::println)
+                .peek(com.icecreamhead.adventofcode.util.Log::log)
                 .toList();
     }
 

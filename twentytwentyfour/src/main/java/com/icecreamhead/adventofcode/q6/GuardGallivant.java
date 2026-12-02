@@ -31,7 +31,7 @@ public class GuardGallivant {
     HashSet<P> been = new HashSet<>();
     been.add(new P(g, x, y));
     while (true) {
-//      System.out.printf("%s (%d, %d)\n", g, x, y);
+//      com.icecreamhead.adventofcode.util.Log.logf("%s (%d, %d)\n", g, x, y);
 //      print(map, g, x, y);
       try {
         int nextx = x, nexty = y;
@@ -79,7 +79,7 @@ public class GuardGallivant {
     HashSet<P> been = new HashSet<>();
     been.add(new P(g, x, y));
     while (true) {
-//      System.out.printf("%s (%d, %d)\n", g, x, y);
+//      com.icecreamhead.adventofcode.util.Log.logf("%s (%d, %d)\n", g, x, y);
 //      print(map, g, x, y);
       try {
         int nextx = x, nexty = y;
@@ -112,7 +112,7 @@ public class GuardGallivant {
         break;
       }
     }
-//    System.out.println(blocks);
+//    com.icecreamhead.adventofcode.util.Log.log(blocks);
 
 //     blocks.forEach(b -> print(map, b.g, b.x, b.y));
 
@@ -168,8 +168,8 @@ public class GuardGallivant {
           System.out.print(map[i][j]);
         }
       }
-      System.out.println();
+      com.icecreamhead.adventofcode.util.Log.log();
     }
-    System.out.println();
+    com.icecreamhead.adventofcode.util.Log.log();
   }
 }

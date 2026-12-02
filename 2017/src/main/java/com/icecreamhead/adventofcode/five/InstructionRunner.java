@@ -16,10 +16,10 @@ public class InstructionRunner {
 
   public int part2(String input) {
     InstructionSet instructionSet = new InstructionSet(multilineStringToIntArray(input));
-//    System.out.println(instructionSet);
+//    com.icecreamhead.adventofcode.util.Log.log(instructionSet);
     while (!instructionSet.done()) {
       instructionSet = instructionSet.nextP2();
-//      System.out.println(instructionSet);
+//      com.icecreamhead.adventofcode.util.Log.log(instructionSet);
     }
     ;
 

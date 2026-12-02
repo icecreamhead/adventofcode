@@ -17,9 +17,9 @@ public class Main {
       if (pairs[i-1].correct()) {
         t += i;
       }
-      System.out.println();
+      com.icecreamhead.adventofcode.util.Log.log();
     }
-    System.out.println(t);
+    com.icecreamhead.adventofcode.util.Log.log(t);
   }
 
   private static ArrayList parsePacket(List<String> tail, ArrayList packet, ArrayList parent) {
@@ -31,7 +31,7 @@ public class Main {
     
     while (true) {
       t = tail.remove(0);
-      System.out.println(t);
+      com.icecreamhead.adventofcode.util.Log.log(t);
 
       switch (t) {
         case "[":
@@ -54,7 +54,7 @@ public class Main {
   }
 
   private static Pair parsePair(String pair) {
-    System.out.println(pair);
+    com.icecreamhead.adventofcode.util.Log.log(pair);
     String[] packets = pair.split("\n");
     return new Pair(packets[0], (ArrayList) parsePacket(str2chars(packets[0]), new ArrayList(), null).get(0), packets[1], (ArrayList) parsePacket(str2chars(packets[1]), new ArrayList(), null).get(0));
   }
@@ -62,7 +62,7 @@ public class Main {
   private static Pair[] parseInput(String input) {
     return Arrays.stream(input.split("\n\n"))
         .map(Main::parsePair)
-        .peek(s -> System.out.println())
+        .peek(s -> com.icecreamhead.adventofcode.util.Log.log())
         .toArray(Pair[]::new);
   }
 
@@ -74,19 +74,19 @@ public class Main {
 
     private boolean correct(ArrayList left, ArrayList right) {
 
-      System.out.printf("- Compare %s vs %s%n", left, right);
+      com.icecreamhead.adventofcode.util.Log.logf("- Compare %s vs %s%n", left, right);
       for (int i = 0; i < left.size(); i++) {
         if (right.size() - 1 < i) {
-          System.out.println("  - Right side ran out of items, so inputs are not in the right order");
+          com.icecreamhead.adventofcode.util.Log.log("  - Right side ran out of items, so inputs are not in the right order");
           return false;
         } else if (left.get(i) instanceof Integer && right.get(i) instanceof Integer) {
-          System.out.printf(  "- Compare %s vs %s%n", left.get(i), right.get(i));
+          com.icecreamhead.adventofcode.util.Log.logf(  "- Compare %s vs %s%n", left.get(i), right.get(i));
           if ((Integer) left.get(i) < (Integer) right.get(i)) {
-            System.out.println("    - Left side is smaller, so inputs are in the right order");
+            com.icecreamhead.adventofcode.util.Log.log("    - Left side is smaller, so inputs are in the right order");
             return true;
           }
           else if ((Integer) left.get(i) > (Integer) right.get(i)) {
-            System.out.println("    - Right side is smaller, so inputs are not in the right order");
+            com.icecreamhead.adventofcode.util.Log.log("    - Right side is smaller, so inputs are not in the right order");
             return false;
           }
         } else if (left.get(i) instanceof ArrayList && right.get(i) instanceof ArrayList) {
@@ -108,14 +108,14 @@ public class Main {
         }
         
         if (i == left.size() - 1 && right.size() > left.size()) {
-          System.out.printf(" - Left side ran out of items, so inputs are in the right order (%s vs %s)%n", left.size(), right.size());
+          com.icecreamhead.adventofcode.util.Log.logf(" - Left side ran out of items, so inputs are in the right order (%s vs %s)%n", left.size(), right.size());
           return true;
         }
         
       }
       
       
-//      System.out.println(" ? Left side ran out of items, so inputs are in the right order");
+//      com.icecreamhead.adventofcode.util.Log.log(" ? Left side ran out of items, so inputs are in the right order");
       return true;
     }
 

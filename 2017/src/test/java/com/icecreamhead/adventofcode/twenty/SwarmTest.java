@@ -34,10 +34,10 @@ public class SwarmTest extends TestCase {
   public void testPart1Solution() throws Exception {
     Swarm swarm = builder.build(PUZZLE_INPUT);
 
-    System.out.println(swarm.remainClosest());
+    com.icecreamhead.adventofcode.util.Log.log(swarm.remainClosest());
   }
 
   public void testPart2Solution() throws Exception {
-    System.out.println(runner.remaining(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(runner.remaining(PUZZLE_INPUT));
   }
 }

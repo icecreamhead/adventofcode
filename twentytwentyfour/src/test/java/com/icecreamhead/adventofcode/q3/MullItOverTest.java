@@ -18,7 +18,7 @@ class MullItOverTest {
 
   @Test
   void pt1_puzzle() {
-    System.out.println(underTest.pt1(InputLoader.loadString("q3/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.pt1(InputLoader.loadString("q3/puzzle.txt")));
 
   }
 
@@ -30,6 +30,6 @@ class MullItOverTest {
 
   @Test
   void p2_puzzle() {
-    System.out.println(underTest.p2(InputLoader.loadString("q3/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(underTest.p2(InputLoader.loadString("q3/puzzle.txt")));
   }
 }

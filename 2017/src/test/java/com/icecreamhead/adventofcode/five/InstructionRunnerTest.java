@@ -19,11 +19,11 @@ public class InstructionRunnerTest extends TestCase {
   }
 
   public void testSolutionPart1() throws Exception {
-    System.out.println("Q5P1: "+ runner.part1(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q5P1: "+ runner.part1(PUZZLE_INPUT));
   }
 
   public void testSolutionPart2() throws Exception {
-    System.out.println("Q5P2: "+ runner.part2(PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log("Q5P2: "+ runner.part2(PUZZLE_INPUT));
   }
 
   private static final String PUZZLE_INPUT = "1\n" +

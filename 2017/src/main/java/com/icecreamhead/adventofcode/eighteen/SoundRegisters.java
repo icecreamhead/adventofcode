@@ -10,7 +10,7 @@ public class SoundRegisters {
 
   public void set(String dest, String operand) {
     long val = eval(operand);
-    System.out.println(dest + " := " + operand + "(" + val + ")");
+    com.icecreamhead.adventofcode.util.Log.log(dest + " := " + operand + "(" + val + ")");
     registers.put(dest, val);
   }
 
@@ -34,12 +34,12 @@ public class SoundRegisters {
   }
 
   public void sound(String x) {
-    System.out.println("# " + eval(x));
+    com.icecreamhead.adventofcode.util.Log.log("# " + eval(x));
     sound = eval(x);
   }
 
   public Long recover(String x) {
-    System.out.println("Recovering " + x + "=" + get(x) + " => " + (get(x) != 0 ? sound : null));
+    com.icecreamhead.adventofcode.util.Log.log("Recovering " + x + "=" + get(x) + " => " + (get(x) != 0 ? sound : null));
     return get(x) != 0 ? sound : null;
   }
 

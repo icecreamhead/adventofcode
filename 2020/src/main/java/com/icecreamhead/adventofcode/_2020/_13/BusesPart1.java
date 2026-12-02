@@ -15,7 +15,7 @@ public class BusesPart1 {
   public static void main(String[] args) {
 
     long answer = 0;
-//    System.out.println(" S: " + Arrays.toString(BUSES));
+//    com.icecreamhead.adventofcode.util.Log.log(" S: " + Arrays.toString(BUSES));
 
     for (int t = 0; t < EARLIEST + 60; t++) {
       Boolean[] running = new Boolean[BUSES.length];
@@ -25,7 +25,7 @@ public class BusesPart1 {
 
         if (running[j] && t >= EARLIEST) {
           answer = BUSES[j] * (t - EARLIEST);
-          System.out.printf("%d * %d = %d\n", BUSES[j], t - EARLIEST, answer);
+          com.icecreamhead.adventofcode.util.Log.logf("%d * %d = %d\n", BUSES[j], t - EARLIEST, answer);
           break;
         }
       }
@@ -35,7 +35,7 @@ public class BusesPart1 {
         break;
       }
 
-//      System.out.println(i + ": " + Arrays.toString(Arrays.stream(running).map(b -> b != null && b ? "D " : ". ").toArray()));
+//      com.icecreamhead.adventofcode.util.Log.log(i + ": " + Arrays.toString(Arrays.stream(running).map(b -> b != null && b ? "D " : ". ").toArray()));
 
     }
   }

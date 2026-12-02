@@ -25,7 +25,7 @@ public class Docking {
       }
     }
 
-    System.out.println(MEM.values().stream().mapToLong(l -> l).sum());
+    com.icecreamhead.adventofcode.util.Log.log(MEM.values().stream().mapToLong(l -> l).sum());
 
   }
 
@@ -35,25 +35,25 @@ public class Docking {
 //    String val = longToBinary36(Long.parseLong(parts[1].strip()));
     long val = Long.parseLong(parts[1].strip());
 
-    System.out.println(" val: " + val);
+    com.icecreamhead.adventofcode.util.Log.log(" val: " + val);
 
 //    String maskedValue = applyBitmask(val, bitmask);
-//    System.out.println(" out: " + maskedValue);
+//    com.icecreamhead.adventofcode.util.Log.log(" out: " + maskedValue);
 
     int idx = Integer.parseInt(parts[0].strip().replace("mem[", "").replace("]",""));
     String binaryIdx = longToBinary36(idx);
-    System.out.println("addr: " + binaryIdx);
+    com.icecreamhead.adventofcode.util.Log.log("addr: " + binaryIdx);
     String maskedIdx = applyBitmask(binaryIdx, bitmask);
 
     setAddress(maskedIdx, val);
 
 //    long out = Long.parseLong(maskedValue, 2);
-//    System.out.println("   " + idx + ": " + out);
+//    com.icecreamhead.adventofcode.util.Log.log("   " + idx + ": " + out);
 //    mem[idx] = out;
   }
 
   private static void setAddress(String address, long value) {
-    System.out.println(address + " => " + value);
+    com.icecreamhead.adventofcode.util.Log.log(address + " => " + value);
     if (address.contains("X")) {
       setAddress(address.replaceFirst("X", "1"), value);
       setAddress(address.replaceFirst("X", "0"), value);
@@ -76,7 +76,7 @@ public class Docking {
 
   private static void setMask(String line) {
     bitmask = line.split("=")[1].strip();
-    System.out.println("mask: " + bitmask);
+    com.icecreamhead.adventofcode.util.Log.log("mask: " + bitmask);
   }
 
   private static String longToBinary36(long l) {

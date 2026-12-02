@@ -15,11 +15,11 @@ public class MemoryRunnerTest extends TestCase {
   }
 
   public void testSolutionPart1() throws Exception {
-    System.out.println(runner.parse(PUZZLE_INPUT).max());
+    com.icecreamhead.adventofcode.util.Log.log(runner.parse(PUZZLE_INPUT).max());
   }
 
   public void testSolutionPart2() throws Exception {
-    System.out.println(runner.parse(PUZZLE_INPUT).allTimeMax());
+    com.icecreamhead.adventofcode.util.Log.log(runner.parse(PUZZLE_INPUT).allTimeMax());
   }
 
   private static final String TEST_INPUT =

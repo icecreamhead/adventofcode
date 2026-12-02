@@ -42,21 +42,21 @@ public class BusesPart2 {
     }
     final int mostInfrequentBusIdx = mostInfrequentBusIdxSearch;
 
-    System.out.printf("Most infrequent bus is %d [%d/%d]\n", mostInfrequentBus, mostInfrequentBusIdx, BUSES.length);
+    com.icecreamhead.adventofcode.util.Log.logf("Most infrequent bus is %d [%d/%d]\n", mostInfrequentBus, mostInfrequentBusIdx, BUSES.length);
 
     // 100_000_000_000_000L
     for (long t = 100_000_000_000_000L; t < Long.MAX_VALUE; t += jump) {
 
       if (answer.get() > 0) break;
 //      if (run < 500) {
-//        System.out.printf("Run %d: t=%d\n", run, t);
+//        com.icecreamhead.adventofcode.util.Log.logf("Run %d: t=%d\n", run, t);
 //        run++;
 //      }
 
       // optimisation to skip base times that can't be eligible
       if (!optimised && t % BUSES[mostInfrequentBusIdx] == 0) {
-        System.out.printf("Optimised! Bus %d runs at %d\n", BUSES[mostInfrequentBusIdx], t);
-        System.out.printf("Offset from %d to %d\n", -mostInfrequentBusIdx, BUSES.length - mostInfrequentBusIdx);
+        com.icecreamhead.adventofcode.util.Log.logf("Optimised! Bus %d runs at %d\n", BUSES[mostInfrequentBusIdx], t);
+        com.icecreamhead.adventofcode.util.Log.logf("Offset from %d to %d\n", -mostInfrequentBusIdx, BUSES.length - mostInfrequentBusIdx);
         jump = BUSES[mostInfrequentBusIdx];
         optimised = true;
       }
@@ -89,7 +89,7 @@ public class BusesPart2 {
             }
           });
           if (allRunning) {
-            System.out.println(ts - mostInfrequentBusIdx);
+            com.icecreamhead.adventofcode.util.Log.log(ts - mostInfrequentBusIdx);
             answer.set(ts - mostInfrequentBusIdx);
           }
         } catch (InterruptedException e) {
@@ -124,6 +124,6 @@ public class BusesPart2 {
 
     }
 
-    System.out.println(answer);
+    com.icecreamhead.adventofcode.util.Log.log(answer);
   }
 }

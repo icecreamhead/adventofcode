@@ -23,11 +23,11 @@ public class WaitForIt {
 
   private static long solve(Stream<Race> races) {
     return races.mapToLong(race -> {
-          System.out.printf("Race (%dms): ", race.time);
+          com.icecreamhead.adventofcode.util.Log.logf("Race (%dms): ", race.time);
           long min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
           for (int speed = 0; speed < race.time; speed++) {
             long dist = speed * (race.time - speed);
-//            System.out.printf("speed=%dmm/ms, travelTime=%dms, dist=%dmm (better than record of %dmm? %s)%n", speed, (race.time - speed), dist, race.record, dist > race.record);
+//            com.icecreamhead.adventofcode.util.Log.logf("speed=%dmm/ms, travelTime=%dms, dist=%dmm (better than record of %dmm? %s)%n", speed, (race.time - speed), dist, race.record, dist > race.record);
             if (dist > race.record && speed > max) {
               max = speed;
             }
@@ -36,7 +36,7 @@ public class WaitForIt {
             }
           }
           long winners = 1 + max - min;
-          System.out.printf("Winning approaches = %d%n", winners);
+          com.icecreamhead.adventofcode.util.Log.logf("Winning approaches = %d%n", winners);
           return winners;
         })
         .reduce(MULTIPLY)

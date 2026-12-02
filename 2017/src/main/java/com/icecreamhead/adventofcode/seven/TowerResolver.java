@@ -28,10 +28,10 @@ public class TowerResolver {
     List<String> towerStrings = multilineStringToStringList(input);
 
     for (String t : towerStrings) {
-//      System.out.println("Parsing: '" + t + "'");
+//      com.icecreamhead.adventofcode.util.Log.log("Parsing: '" + t + "'");
       ParsedTower parsed = new ParsedTower(t);
 
-//      System.out.println("Added "+parsed.name+":"+parsed.weight);
+//      com.icecreamhead.adventofcode.util.Log.log("Added "+parsed.name+":"+parsed.weight);
       weights.put(parsed.name, parsed.weight);
       roots.add(parsed.name);
       leaves.put(parsed.name, Arrays.stream(parsed.towers).collect(Collectors.toSet()));
@@ -55,22 +55,22 @@ public class TowerResolver {
     Set<String> nodeLeaves = leaves.getOrDefault(node, new HashSet<>());
     int w = weights.get(node);
     if (nodeLeaves.isEmpty()) {
-//      System.out.println("Weight of d" + depth + " leaf " + node + "=" + w);
+//      com.icecreamhead.adventofcode.util.Log.log("Weight of d" + depth + " leaf " + node + "=" + w);
       return w;
     }
 
     List<Integer> leafWeights = nodeLeaves.stream().map(n -> calcTotalWeight(n, depth + 1)).collect(Collectors.toList());
     if (leafWeights.stream().distinct().count() > 1) {
-      System.out.println("Leaves " + nodeLeaves.toString() + " have weights " + leafWeights.toString());
+      com.icecreamhead.adventofcode.util.Log.log("Leaves " + nodeLeaves.toString() + " have weights " + leafWeights.toString());
     }
 
     int total = leafWeights.stream().mapToInt(n -> n).sum();
-    System.out.println("Total weight of d" + depth + " node " + node + "=" + total + "+" + w + "=" + (w + total));
+    com.icecreamhead.adventofcode.util.Log.log("Total weight of d" + depth + " node " + node + "=" + total + "+" + w + "=" + (w + total));
     return w + total;
   }
 
   private int checkWeights(String node) {
-    System.out.println("Traversing " + node);
+    com.icecreamhead.adventofcode.util.Log.log("Traversing " + node);
     int weight = weights.getOrDefault(node, 0);
     if (weight == 0) {
       return -1;
@@ -87,7 +87,7 @@ public class TowerResolver {
           .collect(Collectors.toList());
 
 //      if (leafWeights.stream().distinct().count() > 1) {
-      System.out.println("Weight of " + node + "=" + weight + ". Weight of leaves "
+      com.icecreamhead.adventofcode.util.Log.log("Weight of " + node + "=" + weight + ". Weight of leaves "
           + nodeLeaves.toString() + leafWeights.toString() + "=" + nodeLeaves.stream().mapToInt(weights::get).sum()
           + "+ own weight = " + nodeLeaves.stream().mapToInt(weights::get).sum() + weights.get(node));
 //      }

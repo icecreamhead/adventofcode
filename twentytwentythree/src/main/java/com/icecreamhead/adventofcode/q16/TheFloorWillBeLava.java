@@ -38,9 +38,9 @@ public class TheFloorWillBeLava {
                 else
                     System.out.print(input[y][x]);
             }
-            System.out.println();
+            com.icecreamhead.adventofcode.util.Log.log();
         }
-        System.out.println();
+        com.icecreamhead.adventofcode.util.Log.log();
     }
 
     private static boolean has(Set<Beam> beams, int x, int y) {

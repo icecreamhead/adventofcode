@@ -16,7 +16,7 @@ class WaitForItTest {
 
   @Test
   void part1_puzzle() {
-    System.out.println(waitForIt.part1(InputLoader.loadString("q6/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(waitForIt.part1(InputLoader.loadString("q6/puzzle.txt")));
   }
   @Test
   void part2_sample() {
@@ -25,6 +25,6 @@ class WaitForItTest {
 
   @Test
   void part2_puzzle() {
-    System.out.println(waitForIt.part2(InputLoader.loadString("q6/puzzle.txt")));
+    com.icecreamhead.adventofcode.util.Log.log(waitForIt.part2(InputLoader.loadString("q6/puzzle.txt")));
   }
 }

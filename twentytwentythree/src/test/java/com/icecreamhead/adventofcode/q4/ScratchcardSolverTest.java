@@ -19,7 +19,7 @@ class ScratchcardSolverTest {
   void part1_puzzle() {
     List<String> lines = InputLoader.loadLines("q4/puzzle.txt");
 
-    System.out.println(solver.part1(lines));
+    com.icecreamhead.adventofcode.util.Log.log(solver.part1(lines));
   }
   @Test
   void part2_sample() {
@@ -31,6 +31,6 @@ class ScratchcardSolverTest {
   void part2_puzzle() {
     List<String> lines = InputLoader.loadLines("q4/puzzle.txt");
 
-    System.out.println(solver.part2(lines));
+    com.icecreamhead.adventofcode.util.Log.log(solver.part2(lines));
   }
 }

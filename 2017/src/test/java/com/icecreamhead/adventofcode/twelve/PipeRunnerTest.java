@@ -28,10 +28,10 @@ public class PipeRunnerTest extends TestCase {
   }
 
   public void testSolutionPart1() throws Exception {
-    System.out.println(runner.counter(Input.PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(runner.counter(Input.PUZZLE_INPUT));
   }
 
   public void testSolutionPart2() throws Exception {
-    System.out.println(runner.groups(Input.PUZZLE_INPUT));
+    com.icecreamhead.adventofcode.util.Log.log(runner.groups(Input.PUZZLE_INPUT));
   }
 }

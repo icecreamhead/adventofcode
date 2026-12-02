@@ -11,12 +11,12 @@ public class Hexes {
     int[] before = Arrays.copyOf(coordinates, 3);
     coordinates = direction.add(coordinates);
     if (!Arrays.equals(before, coordinates)) {
-      System.out.println("Adding " + Arrays.toString(direction.offsets) + " to " + Arrays.toString(before) + " = " + Arrays.toString(coordinates));
+      com.icecreamhead.adventofcode.util.Log.log("Adding " + Arrays.toString(direction.offsets) + " to " + Arrays.toString(before) + " = " + Arrays.toString(coordinates));
     }
     before = Arrays.copyOf(coordinates, 3);
     coordinates = reduce(coordinates);
     if (!Arrays.equals(before, coordinates)) {
-      System.out.println("Reduced " + Arrays.toString(before) + " to " + Arrays.toString(coordinates));
+      com.icecreamhead.adventofcode.util.Log.log("Reduced " + Arrays.toString(before) + " to " + Arrays.toString(coordinates));
     }
 
     if (getDistance() > furthest) {
@@ -35,7 +35,7 @@ public class Hexes {
 
   int getDistance() {
     int d = Arrays.stream(coordinates).map(Math::abs).sum();
-    System.out.println("Current coords: " + Arrays.toString(coordinates) + " Distance = " + d);
+    com.icecreamhead.adventofcode.util.Log.log("Current coords: " + Arrays.toString(coordinates) + " Distance = " + d);
     return d;
   }
 

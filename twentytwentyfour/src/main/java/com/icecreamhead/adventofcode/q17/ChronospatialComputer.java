@@ -35,7 +35,7 @@ class ChronospatialComputer {
           case 7 -> cdv();
           default -> throw new IllegalStateException("Illegal opcode: " + program[ptr]);
         }
-//        System.out.printf("%d %d %d %s%n", a, b, c, output);
+//        com.icecreamhead.adventofcode.util.Log.logf("%d %d %d %s%n", a, b, c, output);
       }
 
     } catch (ArrayIndexOutOfBoundsException e) {

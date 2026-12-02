@@ -22,7 +22,7 @@ public class SwarmRunner {
         increase = 0;
       }
 
-//      System.out.println();
+//      com.icecreamhead.adventofcode.util.Log.log();
     }
     while (swarm.particleCount() > 1 && increase < 2);
 

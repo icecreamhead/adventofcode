@@ -8,19 +8,19 @@ public class FirewallRunner {
 
   public FirewallRunner(int delay) {
     firewall = Firewall.init(delay);
-    System.out.println("\nNew run with delay " + delay);
+    com.icecreamhead.adventofcode.util.Log.log("\nNew run with delay " + delay);
   }
 
   public void run(String input) {
     for (String layer : input.split("\n")) {
       String[] vals = layer.split(": ");
       firewall.addLayer(Integer.parseInt(vals[0]), Integer.parseInt(vals[1]));
-      System.out.println("Added layer " + layer + " (" + Integer.parseInt(vals[0]) + "," + Integer.parseInt(vals[1]) + ")");
+      com.icecreamhead.adventofcode.util.Log.log("Added layer " + layer + " (" + Integer.parseInt(vals[0]) + "," + Integer.parseInt(vals[1]) + ")");
     }
     firewall.printLayers();
     while (!firewall.finished()) {
       int sev = firewall.severity();
-      System.out.println("Current depth=" + firewall.depth() + " scannerPos=" + firewall.scannerPos() + " severity=" + sev);
+      com.icecreamhead.adventofcode.util.Log.log("Current depth=" + firewall.depth() + " scannerPos=" + firewall.scannerPos() + " severity=" + sev);
       severity += sev;
       firewall = firewall.next();
     }

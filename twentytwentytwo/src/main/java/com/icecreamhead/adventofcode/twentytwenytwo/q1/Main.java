@@ -6,11 +6,11 @@ public class Main {
 
   public static void main(String[] args) {
 
-    System.out.printf("P1 Sample: %d%n", max(Input.SAMPLE));
-    System.out.printf("P1 Puzzle: %d%n", max(Input.PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.logf("P1 Sample: %d%n", max(Input.SAMPLE));
+    com.icecreamhead.adventofcode.util.Log.logf("P1 Puzzle: %d%n", max(Input.PUZZLE));
 
-    System.out.printf("P2 Sample: %d%n", max3(Input.SAMPLE));
-    System.out.printf("P2 Puzzle: %d%n", max3(Input.PUZZLE));
+    com.icecreamhead.adventofcode.util.Log.logf("P2 Sample: %d%n", max3(Input.SAMPLE));
+    com.icecreamhead.adventofcode.util.Log.logf("P2 Puzzle: %d%n", max3(Input.PUZZLE));
   }
   
   private static int max(String input) {

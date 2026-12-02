@@ -21,7 +21,7 @@ public class Infinite {
 
       while (i <= instructions.length) {
         if (i == instructions.length) {
-          System.out.println(acc);
+          com.icecreamhead.adventofcode.util.Log.log(acc);
           break;
         }
         if (instructions[i] == null) {
