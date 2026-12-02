@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.fourteen;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class DefragmenterTest extends TestCase {
+public class DefragmenterTest {
 
   private final Defragmenter defragmenter = new Defragmenter();
 

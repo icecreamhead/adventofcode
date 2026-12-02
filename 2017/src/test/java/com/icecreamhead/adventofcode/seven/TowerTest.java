@@ -1,6 +1,6 @@
 package com.icecreamhead.adventofcode.seven;
 
-import junit.framework.TestCase;
+
 
 import org.assertj.core.api.Assertions;
 

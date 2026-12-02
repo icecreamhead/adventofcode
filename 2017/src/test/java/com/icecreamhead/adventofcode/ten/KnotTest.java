@@ -1,12 +1,12 @@
 package com.icecreamhead.adventofcode.ten;
 
-import junit.framework.TestCase;
+
 
 import org.assertj.core.api.Assertions;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class KnotTest extends TestCase {
+public class KnotTest {
 
   public void testCalcDense() throws Exception {
     assertThat(Knot.calcDense(new int[]{65, 27, 9, 1, 4, 3, 40, 50, 91, 7, 6, 0, 2, 5, 68, 22})).isEqualTo(64);

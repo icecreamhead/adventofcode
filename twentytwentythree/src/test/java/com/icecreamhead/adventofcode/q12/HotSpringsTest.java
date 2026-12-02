@@ -1,5 +1,6 @@
 package com.icecreamhead.adventofcode.q12;
 
+import static com.icecreamhead.adventofcode.util.Log.log;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.icecreamhead.adventofcode.util.InputLoader;
@@ -20,14 +21,17 @@ class HotSpringsTest {
   void part1_sample() {
     assertThat(underTest.part1(SAMPLE)).isEqualTo(21);
   }
+
   @Test
   @Disabled
   void part2_sample() {
     assertThat(underTest.part2(SAMPLE)).isEqualTo(506250);
   }
+
   @Test
+  @Disabled
   void part1_puzzle() {
-    com.icecreamhead.adventofcode.util.Log.log(underTest.part1(PUZZLE));
+    log(underTest.part1(PUZZLE));
   }
 
   @Test

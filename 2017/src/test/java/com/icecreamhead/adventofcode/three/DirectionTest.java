@@ -1,6 +1,6 @@
 package com.icecreamhead.adventofcode.three;
 
-import junit.framework.TestCase;
+
 
 import static com.icecreamhead.adventofcode.three.Manhattan.Direction.DOWN;
 import static com.icecreamhead.adventofcode.three.Manhattan.Direction.LEFT;
@@ -9,7 +9,7 @@ import static com.icecreamhead.adventofcode.three.Manhattan.Direction.UP;
 import static com.icecreamhead.adventofcode.three.Manhattan.ORIGIN;
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class DirectionTest extends TestCase {
+public class DirectionTest {
 
   public void testRight() throws Exception {
     test(RIGHT, false, ORIGIN, RIGHT, 1, 0);

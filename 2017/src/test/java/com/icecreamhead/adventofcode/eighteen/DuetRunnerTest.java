@@ -2,11 +2,11 @@ package com.icecreamhead.adventofcode.eighteen;
 
 import com.icecreamhead.adventofcode.util.Converter;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class DuetRunnerTest extends TestCase {
+public class DuetRunnerTest {
 
   private final DuetRunner runner = new DuetRunner();
 

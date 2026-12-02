@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.nineteen;
 
-import junit.framework.TestCase;
+
 
 import java.util.List;
 
-public class TubesTest extends TestCase {
+public class TubesTest {
 
   private static final String TEST_INPUT =
           "     |          \n" +

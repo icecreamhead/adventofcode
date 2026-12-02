@@ -9,26 +9,13 @@ import java.util.stream.Collectors;
 
 public class DustyShed {
 
-  long part1(String filename) {
+  long commonIdProduct(String filename, boolean part1) {
     return InputLoader.loadLines("q1", filename)
         .stream()
         .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
         .entrySet()
         .stream()
-        .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-        .map(Map.Entry::getKey)
-        .mapToInt(Integer::valueOf)
-        .limit(3)
-        .reduce(1, Math::multiplyExact);
-  }
-
-  long part2(String filename) {
-    return InputLoader.loadLines("q1", filename)
-        .stream()
-        .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-        .entrySet()
-        .stream()
-        .sorted(Map.Entry.comparingByValue())
+        .sorted(Map.Entry.comparingByValue(part1 ? Comparator.<Long>reverseOrder() : Comparator.<Long>naturalOrder()))
         .map(Map.Entry::getKey)
         .mapToInt(Integer::valueOf)
         .limit(3)

@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.six;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class MemoryRunnerTest extends TestCase {
+public class MemoryRunnerTest {
 
   private final MemoryRunner runner = new MemoryRunner();
 

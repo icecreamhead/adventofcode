@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.three;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class ManhattanTest extends TestCase {
+public class ManhattanTest {
 
   private final Manhattan manhattan = new Manhattan();
 

@@ -1,12 +1,12 @@
 package com.icecreamhead.adventofcode.five;
 
-import junit.framework.TestCase;
+
 
 import org.assertj.core.api.Assertions;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class InstructionRunnerTest extends TestCase {
+public class InstructionRunnerTest {
 
   private final InstructionRunner runner = new InstructionRunner();
 

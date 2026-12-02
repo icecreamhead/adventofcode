@@ -1,6 +1,6 @@
 package com.icecreamhead.adventofcode.thirteen;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 

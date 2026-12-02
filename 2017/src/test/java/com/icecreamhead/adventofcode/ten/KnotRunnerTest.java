@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.ten;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class KnotRunnerTest extends TestCase {
+public class KnotRunnerTest {
 
   private static final String PUZZLE_INPUT = "197,97,204,108,1,29,5,71,0,50,2,255,248,78,254,63";
 

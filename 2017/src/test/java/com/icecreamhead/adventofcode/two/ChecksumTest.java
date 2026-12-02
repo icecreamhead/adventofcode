@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.two;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class ChecksumTest extends TestCase {
+public class ChecksumTest {
 
   private final Checksum checksum = new Checksum();
 

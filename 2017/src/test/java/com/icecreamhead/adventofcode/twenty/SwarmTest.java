@@ -1,11 +1,9 @@
 package com.icecreamhead.adventofcode.twenty;
 
-import junit.framework.TestCase;
-
 import static com.icecreamhead.adventofcode.twenty.Input.PUZZLE_INPUT;
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class SwarmTest extends TestCase {
+public class SwarmTest {
 
   private final SwarmBuilder builder = new SwarmBuilder();
   private final SwarmRunner runner = new SwarmRunner();

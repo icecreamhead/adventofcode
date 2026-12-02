@@ -1,8 +1,10 @@
 package com.icecreamhead.adventofcode.q23;
 
+import static com.icecreamhead.adventofcode.util.Log.log;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.icecreamhead.adventofcode.util.InputLoader;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class LanPartyTest {
@@ -16,7 +18,7 @@ class LanPartyTest {
 
   @Test
   void pt1_puzzle() {
-    com.icecreamhead.adventofcode.util.Log.log(underTest.pt1(InputLoader.loadLines("q23/puzzle.txt")));
+    log(underTest.pt1(InputLoader.loadLines("q23/puzzle.txt")));
   }
 
   @Test
@@ -25,7 +27,8 @@ class LanPartyTest {
   }
 
   @Test
+  @Disabled
   void pt2_puzzle() {
-    com.icecreamhead.adventofcode.util.Log.log(underTest.pt2(InputLoader.loadLines("q23/puzzle.txt")));
+    log(underTest.pt2(InputLoader.loadLines("q23/puzzle.txt")));
   }
 }

@@ -1,12 +1,12 @@
 package com.icecreamhead.adventofcode.twelve;
 
-import junit.framework.TestCase;
+
 
 import org.assertj.core.api.Assertions;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class PipeRunnerTest extends TestCase {
+public class PipeRunnerTest {
 
   private final PipeRunner runner = new PipeRunner();
 

@@ -1,8 +1,9 @@
 package com.icecreamhead.adventofcode.eight;
 
-import junit.framework.TestCase;
+import static com.icecreamhead.adventofcode.util.Log.log;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class MemoryRunnerTest extends TestCase {
+public class MemoryRunnerTest {
 
   private final MemoryRunner runner = new MemoryRunner();
 
@@ -15,11 +16,11 @@ public class MemoryRunnerTest extends TestCase {
   }
 
   public void testSolutionPart1() throws Exception {
-    com.icecreamhead.adventofcode.util.Log.log(runner.parse(PUZZLE_INPUT).max());
+    log(runner.parse(PUZZLE_INPUT).max());
   }
 
   public void testSolutionPart2() throws Exception {
-    com.icecreamhead.adventofcode.util.Log.log(runner.parse(PUZZLE_INPUT).allTimeMax());
+    log(runner.parse(PUZZLE_INPUT).allTimeMax());
   }
 
   private static final String TEST_INPUT =

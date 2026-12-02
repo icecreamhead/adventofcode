@@ -1,5 +1,6 @@
 package com.icecreamhead.adventofcode.q4;
 
+import static com.icecreamhead.adventofcode.util.Log.log;
 import static org.assertj.core.api.Assertions.*;
 
 import com.icecreamhead.adventofcode.util.InputLoader;
@@ -19,7 +20,7 @@ class ScratchcardSolverTest {
   void part1_puzzle() {
     List<String> lines = InputLoader.loadLines("q4/puzzle.txt");
 
-    com.icecreamhead.adventofcode.util.Log.log(solver.part1(lines));
+    log(solver.part1(lines));
   }
   @Test
   void part2_sample() {
@@ -31,6 +32,6 @@ class ScratchcardSolverTest {
   void part2_puzzle() {
     List<String> lines = InputLoader.loadLines("q4/puzzle.txt");
 
-    com.icecreamhead.adventofcode.util.Log.log(solver.part2(lines));
+    log(solver.part2(lines));
   }
 }

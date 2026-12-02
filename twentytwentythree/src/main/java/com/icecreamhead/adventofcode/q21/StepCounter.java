@@ -1,11 +1,9 @@
 package com.icecreamhead.adventofcode.q21;
 
-import java.time.Duration;
 import java.time.LocalTime;
-import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Set;
-import org.apache.commons.lang3.time.DurationFormatUtils;
+// import org.apache.commons.lang3.time.DurationFormatUtils;
 
 public class StepCounter {
 

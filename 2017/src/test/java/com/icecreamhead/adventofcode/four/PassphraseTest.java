@@ -1,10 +1,10 @@
 package com.icecreamhead.adventofcode.four;
 
-import junit.framework.TestCase;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class PassphraseTest extends TestCase {
+public class PassphraseTest {
 
   private final Passphrase passphrase = new Passphrase();
 
