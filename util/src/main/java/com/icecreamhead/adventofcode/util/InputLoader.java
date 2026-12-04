@@ -51,7 +51,7 @@ public final class InputLoader {
         .collect(Collectors.toList());
   }
 
-  private static char[][] loadGrid(List<String> lines) {
+  public static char[][] loadGrid(List<String> lines) {
     int h = lines.size();
     int w = lines.getFirst().length();
     char[][] grid = new char[h][w];
