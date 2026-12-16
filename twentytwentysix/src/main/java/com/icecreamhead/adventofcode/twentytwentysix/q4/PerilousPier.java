@@ -1,15 +1,7 @@
 package com.icecreamhead.adventofcode.twentytwentysix.q4;
 
 import com.icecreamhead.adventofcode.util.Log;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class PerilousPier {
 
@@ -21,36 +13,31 @@ public class PerilousPier {
 
   // barcode buckets
   private int cost(String barcode) {
+    for (int len = 1; len <= barcode.length(); len++) {
+      if (check(len, barcode)) return len;
+    }
+    throw new IllegalStateException("No solution found");
+  }
 
-    for (int strLen = 1; strLen <= barcode.length(); strLen++) {
+  private static boolean check(int len, String barcode) {
+    char[] buckets = "*".repeat(len).toCharArray();
+    Log.log(Arrays.toString(buckets));
+    char c;
 
-      char[] buckets = new char[strLen];
-      Arrays.fill(buckets, '!');
-      Log.log(Arrays.toString(buckets));
-      boolean found = true;
-
-      for (int i = 0; i < barcode.length(); i++) {
-        char c = barcode.charAt(i);
-        if (c != '?') {
-          if (buckets[i % strLen] == '!') {
-            Log.logf("Setting char '%s' to bucket %d%n", c, i % strLen);
-            buckets[i % strLen] = c;
-          } else if (buckets[i % strLen] != c) {
-            Log.log("Bucket conflict, increasing length");
-            found = false;
-            break;
-          }
-          Log.log("After" + Arrays.toString(buckets));
+    for (int i = 0; i < barcode.length(); i++) {
+      if ((c = barcode.charAt(i)) != '?') {
+        if (buckets[i % len] == '*') {
+          Log.logf("Setting char '%s' to bucket %d%n", c, i % len);
+          buckets[i % len] = c;
+        } else if (buckets[i % len] != c) {
+          Log.log("Bucket conflict, increasing length");
+          return false;
         }
-      }
-
-      if (found) {
-        Log.logf("barcode='%s' instr='%s' len=%d%n%n", barcode, new String(buckets), strLen);
-        return strLen;
+        Log.log("After" + Arrays.toString(buckets));
       }
     }
-
-    throw new IllegalStateException("No solution found");
+    Log.logf("barcode='%s' instr='%s' len=%d%n%n", barcode, new String(buckets), len);
+    return true;
   }
 
   static boolean isSlidingMatch(String instr, String barcode) {

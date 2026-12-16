@@ -7,13 +7,17 @@ public class Benchmark {
   }
 
   public void benchmark(String name, Runnable runnable) {
+    benchmark(name, 1000, new long[]{10, 100, 1_000, 10_000}, runnable);
+  }
+
+  public void benchmark(String name, int warmups, long[] runs, Runnable runnable) {
     System.out.println(name);
     // warmup
-    for (int i = 0; i < 1000; i++) {
+    for (int i = 0; i < warmups; i++) {
       runnable.run();
     }
 
-    for (long iters : new long[]{10, 100, 1_000, 10_000}) {
+    for (long iters : runs) {
       long t0 = System.nanoTime();
       for (int i = 0; i < iters; i++) {
         runnable.run();
@@ -28,9 +32,9 @@ public class Benchmark {
   private static String formatns(long dur) {
     if (dur < 1_000L) return dur + "ns";
     if (dur < 1_000_000L) return (dur / 1_000L) + "µs";
-//    if (dur < 10_000_000L) return (dur / 1_000L) + "µs";
-    if (dur < 1_000_000_000L) return (dur / 1_000_000L) + "ms";
-    return (dur / 1_000_000_000L) + "s";
+//    if (dur < 10_000_000L) return (dur / 1_000) + "µs";
+    if (dur < 1_000_000_000L) return "%.2fms".formatted(dur / 1_000_000.0d);
+    return "%.2fs".formatted(dur / 1_000_000_000.0d);
   }
 
 }

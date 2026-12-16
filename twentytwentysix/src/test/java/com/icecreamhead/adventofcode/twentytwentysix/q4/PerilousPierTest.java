@@ -3,8 +3,10 @@ package com.icecreamhead.adventofcode.twentytwentysix.q4;
 import static com.icecreamhead.adventofcode.twentytwentysix.q4.PerilousPier.isSlidingMatch;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.icecreamhead.adventofcode.util.Benchmark;
 import com.icecreamhead.adventofcode.util.InputLoader;
 import com.icecreamhead.adventofcode.util.Log;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class PerilousPierTest {
@@ -75,5 +77,13 @@ class PerilousPierTest {
     System.out.println(underTest.minimumInstructions(InputLoader.loadString("q4/puzzle.txt"), true));
   }
 
+  @Test
+  @Disabled
+  void benchmark() {
+    Benchmark benchmark = new Benchmark();
+    String puzzle = InputLoader.loadString("q4/puzzle.txt");
 
+    benchmark.benchmark("Part 1 (Puzzle)", 1000, new long[]{100, 1000, 10_000}, () -> underTest.minimumInstructions(puzzle, false));
+    benchmark.benchmark("Part 2 (Puzzle)", 5, new long[]{1, 10, 100}, () -> underTest.minimumInstructions(puzzle, true));
+  }
 }
