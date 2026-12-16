@@ -2,8 +2,13 @@ package com.icecreamhead.adventofcode.twentytwentysix.q4;
 
 import com.icecreamhead.adventofcode.util.Log;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class PerilousPier {
@@ -16,7 +21,44 @@ public class PerilousPier {
         .sum();
   }
 
+  // barcode buckets
   private int cost(String barcode) {
+    Log.log("Evaluating: " + barcode);
+
+    for (int strLen = 1; strLen <= barcode.length(); strLen++) {
+
+      Set<Character>[] buckets = new Set[strLen];
+      for (int i = 0; i < buckets.length; i++) {
+        buckets[i] = new HashSet<>();
+      }
+      Log.log(Arrays.toString(buckets));
+
+      for (int i = 0; i < barcode.length(); i++) {
+        char c = barcode.charAt(i);
+        if (c != '?') {
+          Log.logf("Adding char '%s' to bucket %d%n", c, i % strLen);
+//          Log.log("Before: " + Arrays.toString(buckets));
+          buckets[i % strLen].add(c);
+          Log.log("After" + Arrays.toString(buckets));
+          if (buckets[i % strLen].size() > 1) {
+            Log.log("Bucket contains more than one character, increasing length");
+            break;
+          }
+        } /*else {
+          Log.log("Skipping '?'");
+        }*/
+      }
+
+      if (Arrays.stream(buckets).noneMatch(s -> s.size() > 1)) {
+        Log.logf("barcode='%s' instr='%s' len=%d%n%n", barcode, Arrays.stream(buckets).map(s -> s.isEmpty() ? '!' : s.stream().findAny().orElseThrow()).map(String::valueOf).collect(Collectors.joining()), strLen);
+        return strLen;
+      }
+    }
+
+    throw new IllegalStateException("No solution found");
+  }
+
+  private int cost_old(String barcode) {
 
     if (!barcode.contains("?")) {
       return lengthOfShortestRepeatingSubstring(barcode);

@@ -70,4 +70,11 @@ class PerilousPierTest {
         ?????
         ?r??v?r""", true)).isEqualTo(16);
   }
+
+  @Test
+  void part2_puzzle() {
+    System.out.println(underTest.minimumInstructions(InputLoader.loadString("q4/puzzle.txt"), true));
+  }
+
+
 }
