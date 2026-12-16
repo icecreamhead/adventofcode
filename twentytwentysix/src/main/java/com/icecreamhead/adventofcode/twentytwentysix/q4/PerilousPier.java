@@ -21,22 +21,17 @@ public class PerilousPier {
 
   private static boolean check(int len, String barcode) {
     char[] buckets = "*".repeat(len).toCharArray();
-    Log.log(Arrays.toString(buckets));
     char c;
-
     for (int i = 0; i < barcode.length(); i++) {
-      if ((c = barcode.charAt(i)) != '?') {
-        if (buckets[i % len] == '*') {
-          Log.logf("Setting char '%s' to bucket %d%n", c, i % len);
-          buckets[i % len] = c;
-        } else if (buckets[i % len] != c) {
-          Log.log("Bucket conflict, increasing length");
-          return false;
+      int idx = i % len;
+      if ((c = barcode.charAt(i)) != '?' && buckets[idx] != c) {
+        if (buckets[idx] == '*') {
+          buckets[idx] = c;
+          continue;
         }
-        Log.log("After" + Arrays.toString(buckets));
+        return false;
       }
     }
-    Log.logf("barcode='%s' instr='%s' len=%d%n%n", barcode, new String(buckets), len);
     return true;
   }
 

@@ -78,7 +78,6 @@ class PerilousPierTest {
   }
 
   @Test
-  @Disabled
   void benchmark() {
     Benchmark benchmark = new Benchmark();
     String puzzle = InputLoader.loadString("q4/puzzle.txt");
