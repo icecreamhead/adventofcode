@@ -1,5 +1,8 @@
 package com.icecreamhead.adventofcode.util;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Benchmark {
 
   static {
@@ -17,15 +20,27 @@ public class Benchmark {
       runnable.run();
     }
 
-    for (long iters : runs) {
-      long t0 = System.nanoTime();
-      for (int i = 0; i < iters; i++) {
-        runnable.run();
-      }
-      long dur = (System.nanoTime() - t0) / iters;
-      System.out.printf("%6d iters  Avg: %4s%n", iters, formatns(dur));
-    }
+    System.out.println("|---------|---------|---------|---------|---------|");
+    System.out.println("|   Iters |    Mean |     Min |     Max |     p99 |");
+    System.out.println("|---------|---------|---------|---------|---------|");
 
+    List<Long> times = new ArrayList<>();
+    for (long iters : runs) {
+      long tot = 0, t0 = 0, t = 0;
+      for (int i = 0; i < iters; i++) {
+        t0 = System.nanoTime();
+        runnable.run();
+        t = System.nanoTime() - t0;
+        times.add(t);
+        tot += t;
+      }
+      long avg = tot / iters;
+      long max = times.stream().max(Long::compareTo).orElseThrow();
+      long min = times.stream().min(Long::compareTo).orElseThrow();
+      long p99 = times.stream().sorted().toList().get((times.size() * 99) / 100);
+      System.out.printf("|%8s |%8s |%8s |%8s |%8s |%n", iters, formatns(avg), formatns(min), formatns(max), formatns(p99));
+    }
+    System.out.println("|---------|---------|---------|---------|---------|");
     System.out.println();
   }
 

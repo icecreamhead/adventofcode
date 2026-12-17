@@ -78,11 +78,12 @@ class PerilousPierTest {
   }
 
   @Test
+  @Disabled
   void benchmark() {
     Benchmark benchmark = new Benchmark();
     String puzzle = InputLoader.loadString("q4/puzzle.txt");
 
-    benchmark.benchmark("Part 1 (Puzzle)", 1000, new long[]{100, 1000, 10_000}, () -> underTest.minimumInstructions(puzzle, false));
-    benchmark.benchmark("Part 2 (Puzzle)", 5, new long[]{1, 10, 100}, () -> underTest.minimumInstructions(puzzle, true));
+    benchmark.benchmark("Part 1 (Puzzle)", () -> underTest.minimumInstructions(puzzle, false));
+    benchmark.benchmark("Part 2 (Puzzle)", () -> underTest.minimumInstructions(puzzle, true));
   }
 }
